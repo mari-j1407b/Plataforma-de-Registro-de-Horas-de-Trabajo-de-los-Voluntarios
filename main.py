@@ -7,27 +7,51 @@ class Miembro:
         self.contraseña = contraseña
         self.rol = rol
         
-    def calificador(self):
-        PREFIJO_COORD = "coord"
-        if self.usuario.startswith(PREFIJO_COORD):
-            return "Coordinador"
-        else:
-            return "Voluntario"  
-
 def crear_usuario():
-    print("Opcion 1, Crear usuarios")
-    usuario = input("Cree un usuario: ").lower()
+    while True:
+        funcion = "CREAR USUARIO"
+        print("-" * len(funcion) + "\n" + funcion + "\n" + "-" * len(funcion))
+        print("Seleccione el tipo de usuario a crear:")
+        print("1. Coordinador")
+        print("2. Voluntario")
+        print("\n3. << Atrás")
+        
+        opcion = input("\nElija una opción: ")
+        
+        if opcion == "3":
+            os.system('cls')
+            print("\nVolviendo al menú principal... \n(Presione Enter para continuar)")
+            return None
+        elif opcion == "1":
+            rol = "Coordinador"
+            break
+        elif opcion == "2":
+            rol = "Voluntario"
+            break
+        else:
+            print("Opción no válida. Por favor, seleccione 1, 2 o 3.")
+            
+    os.system('cls')
+    print(f"\nCrear {rol}:")
+    nombre_completo = input("Ingrese un nombre y un apellido: ").upper()
+    
+
+    if rol == "Coordinador":
+        usuario_generado = "COORD." + nombre_completo.replace(" ", "_")
+    else:
+        usuario_generado = "VOL." + nombre_completo.replace(" ", "_")
+    
     contraseña = input("Cree una contraseña: ")
     
-    if usuario.startswith("coord"):
-        rol = "Coordinador"
-    else:
-        rol = "Voluntario"
+    nuevo_miembro = Miembro(usuario_generado, contraseña, rol)
     
-    nuevo_miembro = Miembro(usuario, contraseña, rol)
-    return nuevo_miembro
+    print(f"\nUsuario {rol} creado correctamente. Su nombre de usuario es: {usuario_generado}")
+
 
 def guardar_usuario(miembro):  
+    if miembro is None:
+        return False
+        
     if os.path.exists("usuarios.json"):
         with open("usuarios.json", "r", encoding='utf-8') as archivo:  
             try:
@@ -242,14 +266,22 @@ def menu_de_coordinador(usuario_actual):
         print(f"Bienvenido al Menu de Coordinadores ({usuario_actual})")
         print("1. Revisar horas pendientes")
         print("2. Ver horas aprobadas")
-        print("3. Cerrar sesión")
+        print("3. Crear Usuario") 
+        print("4. Eliminar Usuario")  
+        print("5. Cerrar sesión")  
         opc = input("Eliga una opcion: ")  
         
         if opc == "1":
             revisar_horas_pendientes()
         elif opc == "2":
             ver_horas_aprobadas()
-        elif opc == "3":
+        elif opc == "3":  
+            nuevo_miembro = crear_usuario()
+            if nuevo_miembro:
+                guardar_usuario(nuevo_miembro)
+        elif opc == "4":  
+            eliminar_usuario()
+        elif opc == "5":  
             print("Cerrando sesión...")
             break
         else:
@@ -258,7 +290,9 @@ def menu_de_coordinador(usuario_actual):
         input("Presione Enter para continuar")
 
 def iniciar_sesión():
-    print("Opcion 2, Iniciar sesion")
+    funcion = "INICIAR SESIÓN"
+    print("-" * len(funcion) + "\n" + funcion + "\n" + "-" * len(funcion))
+    
     cusuario = input("Ingrese su nombre de usuario: ").lower()
     ccontraseña = input("Ingrese su Contraseña: ")
     datos = cargar_usuarios()
@@ -282,7 +316,8 @@ def iniciar_sesión():
     return None
 
 def eliminar_usuario():
-    print("Opcion 3, Eliminar usuario")
+    funcion = "ELIMINAR USUARIO"
+    print("-" * len(funcion) + "\n" + funcion + "\n" + "-" * len(funcion))
     cusuario = input("Ingrese el nombre de usuario a eliminar: ").lower()
     datos = cargar_usuarios()
     
@@ -306,33 +341,23 @@ def eliminar_usuario():
 
 while True:
     os.system('cls')
-    print("Menú de opciones:")
-    print("1. Crear Usuario")
-    print("2. Iniciar Sesión")
-    print("3. Eliminar usuario")
-    print("4. Salir")
-    opcion = input("Elija una opcion: ")
+    funcion = "MENU PRINCIPAL"
+    print("-" * len(funcion) + "\n" + funcion + "\n" + "-" * len(funcion))
+    print("1. Iniciar Sesión")  
+    print("2. Salir")  
+    opcion = input("\nElija una opcion: ")
 
-    if opcion == "1":
-        os.system('cls')
-        nuevo_miembro = crear_usuario()
-        guardar_usuario(nuevo_miembro)
-
-    elif opcion == "2":
+    if opcion == "1": 
         os.system('cls')
         iniciar_sesión()
     
-    elif opcion == "3":
-        os.system('cls')
-        eliminar_usuario()
-    
-    elif opcion == "4":
+    elif opcion == "2": 
         os.system('cls')
         print("¡Hasta pronto!")
         break
     
     else:
         os.system('cls')
-        print("Opcion no válida. Por favor, elija 1, 2, 3 o 4.")
+        print("Opcion no válida. Por favor, elija una opción válida.")
         
     input()
