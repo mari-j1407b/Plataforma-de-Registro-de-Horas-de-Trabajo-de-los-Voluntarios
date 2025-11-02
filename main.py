@@ -1,6 +1,51 @@
 import json
 import os 
 
+def crear_coordinador_por_defecto():
+    """Crea un coordinador por defecto si no existe ninguno"""
+    if not os.path.exists("usuarios.json"):
+        # Si el archivo no existe, crear estructura básica
+        datos = {
+            "Coordinadores": [],
+            "Voluntarios": []
+        }
+        with open("usuarios.json", "w", encoding='utf-8') as archivo:
+            json.dump(datos, archivo, indent=4, ensure_ascii=False)
+    
+    # Cargar datos actuales
+    with open("usuarios.json", "r", encoding='utf-8') as archivo:
+        try:
+            datos = json.load(archivo)
+        except json.JSONDecodeError:
+            datos = {"Coordinadores": [], "Voluntarios": []}
+    
+    # Verificar si ya existe algún coordinador
+    if not datos.get("Coordinadores", []):
+        # Crear coordinador por defecto
+        usuario_default = "COORD.ADMIN"
+        contraseña_default = "admin123"
+        
+        nuevo_coordinador = {
+            "usuario": usuario_default,
+            "contraseña": contraseña_default
+        }
+        
+        if "Coordinadores" not in datos:
+            datos["Coordinadores"] = []
+        datos["Coordinadores"].append(nuevo_coordinador)
+        
+        with open("usuarios.json", "w", encoding='utf-8') as archivo:  
+            json.dump(datos, archivo, indent=4, ensure_ascii=False)
+        
+        print("=" * 50)
+        print("¡COORDINADOR POR DEFECTO CREADO!")
+        print("Usuario: COORD.ADMIN")
+        print("Contraseña: admin123")
+        print("=" * 50)
+        print("Usa estas credenciales para acceder por primera vez")
+        input("Presione Enter para continuar...")
+        os.system('cls')
+
 class Miembro:
     def __init__(self, usuario, contraseña, rol):
         self.usuario = usuario
