@@ -1,0 +1,338 @@
+import json
+import os 
+
+class Miembro:
+    def __init__(self, usuario, contraseña, rol):
+        self.usuario = usuario
+        self.contraseña = contraseña
+        self.rol = rol
+        
+    def calificador(self):
+        PREFIJO_COORD = "coord"
+        if self.usuario.startswith(PREFIJO_COORD):
+            return "Coordinador"
+        else:
+            return "Voluntario"  
+
+def crear_usuario():
+    print("Opcion 1, Crear usuarios")
+    usuario = input("Cree un usuario: ").lower()
+    contraseña = input("Cree una contraseña: ")
+    
+    if usuario.startswith("coord"):
+        rol = "Coordinador"
+    else:
+        rol = "Voluntario"
+    
+    nuevo_miembro = Miembro(usuario, contraseña, rol)
+    return nuevo_miembro
+
+def guardar_usuario(miembro):  
+    if os.path.exists("usuarios.json"):
+        with open("usuarios.json", "r", encoding='utf-8') as archivo:  
+            try:
+                datos = json.load(archivo)
+            except json.JSONDecodeError:
+                datos = {
+                    "Coordinadores": [],  
+                    "Voluntarios": []
+                }
+    else:
+        datos = {
+            "Coordinadores": [],  
+            "Voluntarios": []
+        }
+    
+    usuario_existe = False
+    for coord in datos.get("Coordinadores", []):  
+        if coord["usuario"] == miembro.usuario:
+            usuario_existe = True
+            break
+    
+    if not usuario_existe:
+        for vol in datos.get("Voluntarios", []):
+            if vol["usuario"] == miembro.usuario:
+                usuario_existe = True
+                break
+        
+    if usuario_existe:
+        print("Este usuario ya existe")
+        return False
+     
+    nuevo_usuario = {
+        "usuario": miembro.usuario,
+        "contraseña": miembro.contraseña
+    }
+    
+    if miembro.rol == "Coordinador":
+        if "Coordinadores" not in datos:
+            datos["Coordinadores"] = []
+        datos["Coordinadores"].append(nuevo_usuario)
+    else:
+        if "Voluntarios" not in datos:
+            datos["Voluntarios"] = []
+        datos["Voluntarios"].append(nuevo_usuario)
+        
+    with open("usuarios.json", "w", encoding='utf-8') as archivo:  
+        json.dump(datos, archivo, indent=4, ensure_ascii=False)
+    
+    print(f"Usuario {miembro.usuario} guardado como {miembro.rol}")
+    return True
+
+def cargar_usuarios():
+    if os.path.exists("usuarios.json"):
+        with open("usuarios.json", "r", encoding='utf-8') as archivo:
+            try:
+                datos = json.load(archivo)
+                if "Coordinadores" not in datos:
+                    datos["Coordinadores"] = []
+                if "Voluntarios" not in datos:
+                    datos["Voluntarios"] = []
+                return datos
+            except json.JSONDecodeError:
+                return {"Coordinadores": [], "Voluntarios": []}
+    return {"Coordinadores": [], "Voluntarios": []}
+
+def cargar_horas():
+    if os.path.exists("horas.json"):
+        with open("horas.json", "r", encoding='utf-8') as archivo:
+            try:
+                datos = json.load(archivo)
+                if "pendientes" not in datos:
+                    datos["pendientes"] = []
+                if "aprobadas" not in datos:
+                    datos["aprobadas"] = []
+                return datos
+            except json.JSONDecodeError:
+                return {"pendientes": [], "aprobadas": []}
+    return {"pendientes": [], "aprobadas": []}
+
+def guardar_horas(horas_data):
+    with open("horas.json", "w", encoding='utf-8') as archivo:
+        json.dump(horas_data, archivo, indent=4, ensure_ascii=False)
+
+def ingresar_horas(usuario_actual):
+    print("Ingresar horas")
+    try:
+        horas = int(input("Ingrese la cantidad de horas: "))
+        if horas <= 0:
+            print("Las horas deben ser positivas")
+            return
+        
+        descripcion = input("Descripcion de la actividad: ")
+        
+        horas_data = cargar_horas()
+        nuevo_registro = {
+            "usuario": usuario_actual,
+            "horas": horas,
+            "descripcion": descripcion,
+            "estado": "pendiente"
+        }
+        
+        horas_data["pendientes"].append(nuevo_registro)
+        guardar_horas(horas_data)
+        print(f"{horas} horas ingresadas correctamente (pendientes de aprobación)")
+        
+    except ValueError:
+        print("Por favor ingrese un número válido")
+
+def ver_mis_horas_aprobadas(usuario_actual):
+    horas_data = cargar_horas()
+    
+    mis_horas = [registro for registro in horas_data["aprobadas"] if registro["usuario"] == usuario_actual]
+    if not mis_horas:
+        print("No tienes horas aprobadas")
+        return
+    
+    print(f"Horas aprobadas de {usuario_actual}")
+    total_horas = 0
+    for i, registro in enumerate(mis_horas, 1):
+        print(f"{i}. Horas: {registro['horas']}")
+        print(f"   Descripcion: {registro['descripcion']}")
+        total_horas += registro['horas']
+    
+    print(f"Total de tus horas aprobadas: {total_horas}")
+
+def revisar_horas_pendientes():
+    horas_data = cargar_horas()
+    
+    if not horas_data["pendientes"]:
+        print("No hay horas pendientes por revisar")
+        return
+    
+    print("Horas pendientes de aprobación")
+    for i, registro in enumerate(horas_data["pendientes"], 1):
+        print(f"{i}. Usuario: {registro['usuario']}")
+        print(f"   Horas: {registro['horas']}")
+        print(f"   Descripción: {registro['descripcion']}")
+    
+    try:
+        seleccion = int(input("Seleccione el numero de horas a revisar (0 para cancelar): "))
+        if seleccion == 0:
+            return
+        
+        if 1 <= seleccion <= len(horas_data["pendientes"]):
+            registro = horas_data["pendientes"][seleccion - 1]
+            
+            print(f"Revisando horas de: {registro['usuario']}")
+            print(f"Horas: {registro['horas']}")
+            print(f"Descripción: {registro['descripcion']}")
+            
+            print("1. Aprobar horas")
+            print("2. Rechazar horas")
+            print("3. Volver")
+            
+            opc = input("Elija una opcion: ")
+            
+            if opc == "1":
+                horas_data["aprobadas"].append(registro)
+                horas_data["pendientes"].pop(seleccion - 1)
+                guardar_horas(horas_data)
+                print("Horas aprobadas correctamente")
+            
+            elif opc == "2":
+                horas_data["pendientes"].pop(seleccion - 1)
+                guardar_horas(horas_data)
+                print("Horas rechazadas")
+                
+    except ValueError:
+        print("Por favor ingrese un número válido")
+
+def ver_horas_aprobadas():
+    horas_data = cargar_horas()
+    
+    if not horas_data["aprobadas"]:  
+        print("No hay horas aprobadas")
+        return
+    
+    print("Horas aprobadas")
+    total_horas = 0
+    for i, registro in enumerate(horas_data["aprobadas"], 1):
+        print(f"{i}. Usuario: {registro['usuario']}")
+        print(f"   Horas: {registro['horas']}")
+        print(f"   Descripción: {registro['descripcion']}")
+        total_horas += registro['horas']
+        
+    print(f"Total de horas aprobadas: {total_horas}")
+
+def menu_de_voluntarios(usuario_actual):
+    while True:
+        os.system('cls')
+        print(f"Bienvenido al Menu de voluntarios {usuario_actual}")
+        print("1. Ingresar Horas")
+        print("2. Ver mis horas aprobadas")
+        print("3. Cerrar sesión")
+        opc = input("Eliga una opcion: ")  
+        
+        if opc == "1":
+            ingresar_horas(usuario_actual)
+        elif opc == "2":
+            ver_mis_horas_aprobadas(usuario_actual)
+        elif opc == "3":
+            print("Cerrando sesión...")
+            break
+        else:
+            print("Opción no válida")
+        
+        input("Presione Enter para continuar...")
+
+def menu_de_coordinador(usuario_actual):
+    while True:
+        os.system('cls')
+        print(f"Bienvenido al Menu de Coordinadores ({usuario_actual})")
+        print("1. Revisar horas pendientes")
+        print("2. Ver horas aprobadas")
+        print("3. Cerrar sesión")
+        opc = input("Eliga una opcion: ")  
+        
+        if opc == "1":
+            revisar_horas_pendientes()
+        elif opc == "2":
+            ver_horas_aprobadas()
+        elif opc == "3":
+            print("Cerrando sesión...")
+            break
+        else:
+            print("Opción no válida")
+        
+        input("Presione Enter para continuar")
+
+def iniciar_sesión():
+    print("Opcion 2, Iniciar sesion")
+    cusuario = input("Ingrese su nombre de usuario: ").lower()
+    ccontraseña = input("Ingrese su Contraseña: ")
+    datos = cargar_usuarios()
+    
+    for coordinador in datos["Coordinadores"]:
+        if coordinador["usuario"] == cusuario and coordinador["contraseña"] == ccontraseña:
+            print(f"Iniciaste sesion como coordinador {cusuario}")
+            input("Presione Enter para continuar...")
+            menu_de_coordinador(cusuario)
+            return {"usuario": cusuario, "rol": "coordinador"}
+        
+    for voluntario in datos["Voluntarios"]:
+        if voluntario["usuario"] == cusuario and voluntario["contraseña"] == ccontraseña:
+            print(f"Iniciaste sesion como voluntario {cusuario}")
+            input("Presione Enter para continuar...")
+            menu_de_voluntarios(cusuario)
+            return {"usuario": cusuario, "rol": "voluntario"}
+        
+    print("Usuario o contraseña incorrectos")
+    input("Presione Enter para continuar...")
+    return None
+
+def eliminar_usuario():
+    print("Opcion 3, Eliminar usuario")
+    cusuario = input("Ingrese el nombre de usuario a eliminar: ").lower()
+    datos = cargar_usuarios()
+    
+    for coord in datos["Coordinadores"]:
+        if coord["usuario"] == cusuario:
+            datos["Coordinadores"].remove(coord)
+            guardar_usuario(Miembro(cusuario, "", "Coordinador"))
+            print(f"Usuario {cusuario} eliminado correctamente")
+            return
+    
+    for vol in datos["Voluntarios"]:
+        if vol["usuario"] == cusuario:
+            datos["Voluntarios"].remove(vol)
+            guardar_usuario(Miembro(cusuario, "", "Voluntario"))
+            print(f"Usuario {cusuario} eliminado correctamente")
+            return
+    
+    print("Usuario no encontrado")
+
+
+
+while True:
+    os.system('cls')
+    print("Menú de opciones:")
+    print("1. Crear Usuario")
+    print("2. Iniciar Sesión")
+    print("3. Eliminar usuario")
+    print("4. Salir")
+    opcion = input("Elija una opcion: ")
+
+    if opcion == "1":
+        os.system('cls')
+        nuevo_miembro = crear_usuario()
+        guardar_usuario(nuevo_miembro)
+
+    elif opcion == "2":
+        os.system('cls')
+        iniciar_sesión()
+    
+    elif opcion == "3":
+        os.system('cls')
+        eliminar_usuario()
+    
+    elif opcion == "4":
+        os.system('cls')
+        print("¡Hasta pronto!")
+        break
+    
+    else:
+        os.system('cls')
+        print("Opcion no válida. Por favor, elija 1, 2, 3 o 4.")
+        
+    input()

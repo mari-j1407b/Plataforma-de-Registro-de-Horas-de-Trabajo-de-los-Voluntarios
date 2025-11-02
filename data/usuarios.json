@@ -1,0 +1,30 @@
+{
+    "Coordinadores": [
+        {
+            "usuario": "coord_mario",
+            "contraseña": "45678"
+        },
+        {
+            "usuario": "coordmario",
+            "contraseña": "mario456"
+        }
+    ],
+    "Voluntarios": [
+        {
+            "usuario": "julian",
+            "contraseña": "Julio123"
+        },
+        {
+            "usuario": "titan",
+            "contraseña": "678"
+        },
+        {
+            "usuario": "maria mendoza",
+            "contraseña": "123456"
+        },
+        {
+            "usuario": "mario matheu",
+            "contraseña": "123456"
+        }
+    ]
+}
