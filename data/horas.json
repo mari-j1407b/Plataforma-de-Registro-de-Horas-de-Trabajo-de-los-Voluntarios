@@ -1,17 +1,4 @@
 {
-    "pendientes": [
-        {
-            "usuario": "titan",
-            "horas": 3,
-            "descripcion": "tareas de programacion",
-            "estado": "pendiente"
-        },
-        {
-            "usuario": "mario matheu",
-            "horas": 3,
-            "descripcion": "clases impartidas",
-            "estado": "pendiente"
-        }
-    ],
+    "pendientes": [],
     "aprobadas": []
 }
