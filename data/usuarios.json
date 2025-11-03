@@ -2,8 +2,15 @@
     "Coordinadores": [
         {
             "usuario": "COORD.ADMIN",
-            "contraseña": "admin123"
+            "contraseña": "admin123",
+            "nombre": "ADMINISTRADOR"
         }
     ],
-    "Voluntarios": []
+    "Voluntarios": [
+        {
+            "usuario": "VOL.MARIA_MENDOZA",
+            "contraseña": "61978",
+            "nombre": "MARIA MENDOZA"
+        }
+    ]
 }

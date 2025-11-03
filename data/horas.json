@@ -1,4 +1,17 @@
 {
     "pendientes": [],
-    "aprobadas": []
+    "aprobadas": [
+        {
+            "usuario": "VOL.MARIA_MENDOZA",
+            "horas": 5,
+            "descripcion": "Clases impartidas",
+            "estado": "aprobada"
+        },
+        {
+            "usuario": "VOL.MARIA_MENDOZA",
+            "horas": 20,
+            "descripcion": "Clases impartidas",
+            "estado": "aprobada"
+        }
+    ]
 }
