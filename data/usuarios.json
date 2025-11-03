@@ -1,4 +1,9 @@
 {
-    "Coordinadores": [],
+    "Coordinadores": [
+        {
+            "usuario": "COORD.ADMIN",
+            "contraseña": "admin123"
+        }
+    ],
     "Voluntarios": []
 }

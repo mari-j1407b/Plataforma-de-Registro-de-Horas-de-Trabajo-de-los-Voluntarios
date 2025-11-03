@@ -1,19 +1,24 @@
 import json
 import os 
 
+RUTA_DATA = "data"
+RUTA_USUARIOS = os.path.join(RUTA_DATA, "usuarios.json")
+RUTA_HORAS = os.path.join(RUTA_DATA, "horas.json")
+
+
 def crear_coordinador_por_defecto():
     """Crea un coordinador por defecto si no existe ninguno"""
-    if not os.path.exists("usuarios.json"):
+    if not os.path.exists(RUTA_USUARIOS):  # CAMBIADO (borrar luego xd)
         # Si el archivo no existe, crear estructura básica
         datos = {
             "Coordinadores": [],
             "Voluntarios": []
         }
-        with open("usuarios.json", "w", encoding='utf-8') as archivo:
+        with open(RUTA_USUARIOS, "w", encoding='utf-8') as archivo:  # CAMBIADO
             json.dump(datos, archivo, indent=4, ensure_ascii=False)
     
     # Cargar datos actuales
-    with open("usuarios.json", "r", encoding='utf-8') as archivo:
+    with open(RUTA_USUARIOS, "r", encoding='utf-8') as archivo:  # CAMBIADO
         try:
             datos = json.load(archivo)
         except json.JSONDecodeError:
@@ -34,7 +39,7 @@ def crear_coordinador_por_defecto():
             datos["Coordinadores"] = []
         datos["Coordinadores"].append(nuevo_coordinador)
         
-        with open("usuarios.json", "w", encoding='utf-8') as archivo:  
+        with open(RUTA_USUARIOS, "w", encoding='utf-8') as archivo:  # CAMBIADO
             json.dump(datos, archivo, indent=4, ensure_ascii=False)
         
         print("=" * 50)
@@ -91,14 +96,15 @@ def crear_usuario():
     nuevo_miembro = Miembro(usuario_generado, contraseña, rol)
     
     print(f"\nUsuario {rol} creado correctamente. Su nombre de usuario es: {usuario_generado}")
+    return nuevo_miembro
 
 
 def guardar_usuario(miembro):  
     if miembro is None:
         return False
         
-    if os.path.exists("usuarios.json"):
-        with open("usuarios.json", "r", encoding='utf-8') as archivo:  
+    if os.path.exists(RUTA_USUARIOS):  # CAMBIADO
+        with open(RUTA_USUARIOS, "r", encoding='utf-8') as archivo:  # CAMBIADO
             try:
                 datos = json.load(archivo)
             except json.JSONDecodeError:
@@ -142,15 +148,15 @@ def guardar_usuario(miembro):
             datos["Voluntarios"] = []
         datos["Voluntarios"].append(nuevo_usuario)
         
-    with open("usuarios.json", "w", encoding='utf-8') as archivo:  
+    with open(RUTA_USUARIOS, "w", encoding='utf-8') as archivo:  # CAMBIADO
         json.dump(datos, archivo, indent=4, ensure_ascii=False)
     
     print(f"Usuario {miembro.usuario} guardado como {miembro.rol}")
     return True
 
 def cargar_usuarios():
-    if os.path.exists("usuarios.json"):
-        with open("usuarios.json", "r", encoding='utf-8') as archivo:
+    if os.path.exists(RUTA_USUARIOS):  # CAMBIADO
+        with open(RUTA_USUARIOS, "r", encoding='utf-8') as archivo:  # CAMBIADO
             try:
                 datos = json.load(archivo)
                 if "Coordinadores" not in datos:
@@ -163,8 +169,8 @@ def cargar_usuarios():
     return {"Coordinadores": [], "Voluntarios": []}
 
 def cargar_horas():
-    if os.path.exists("horas.json"):
-        with open("horas.json", "r", encoding='utf-8') as archivo:
+    if os.path.exists(RUTA_HORAS):  # CAMBIADO
+        with open(RUTA_HORAS, "r", encoding='utf-8') as archivo:  # CAMBIADO
             try:
                 datos = json.load(archivo)
                 if "pendientes" not in datos:
@@ -177,7 +183,7 @@ def cargar_horas():
     return {"pendientes": [], "aprobadas": []}
 
 def guardar_horas(horas_data):
-    with open("horas.json", "w", encoding='utf-8') as archivo:
+    with open(RUTA_HORAS, "w", encoding='utf-8') as archivo:  # CAMBIADO
         json.dump(horas_data, archivo, indent=4, ensure_ascii=False)
 
 def ingresar_horas(usuario_actual):
@@ -338,7 +344,7 @@ def iniciar_sesión():
     funcion = "INICIAR SESIÓN"
     print("-" * len(funcion) + "\n" + funcion + "\n" + "-" * len(funcion))
     
-    cusuario = input("Ingrese su nombre de usuario: ").lower()
+    cusuario = input("Ingrese su nombre de usuario: ").upper()
     ccontraseña = input("Ingrese su Contraseña: ")
     datos = cargar_usuarios()
     
@@ -363,7 +369,7 @@ def iniciar_sesión():
 def eliminar_usuario():
     funcion = "ELIMINAR USUARIO"
     print("-" * len(funcion) + "\n" + funcion + "\n" + "-" * len(funcion))
-    cusuario = input("Ingrese el nombre de usuario a eliminar: ").lower()
+    cusuario = input("Ingrese el nombre de usuario a eliminar: ").upper()
     datos = cargar_usuarios()
     
     for coord in datos["Coordinadores"]:
@@ -388,6 +394,7 @@ while True:
     os.system('cls')
     funcion = "MENU PRINCIPAL"
     print("-" * len(funcion) + "\n" + funcion + "\n" + "-" * len(funcion))
+    crear_coordinador_por_defecto()  
     print("1. Iniciar Sesión")  
     print("2. Salir")  
     opcion = input("\nElija una opcion: ")
@@ -405,4 +412,4 @@ while True:
         os.system('cls')
         print("Opcion no válida. Por favor, elija una opción válida.")
         
-    input()
+    input() 
