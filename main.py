@@ -382,14 +382,17 @@ def gestionar_usuarios():
         opcion = input("\nElija una opción: ")
         
         if opcion == "1":
+            os.system('cls')
             nuevo_miembro = crear_usuario()
             if nuevo_miembro:
                 guardar_usuario(nuevo_miembro)
                 input("Presione Enter para continuar...")
         elif opcion == "2":
+            os.system('cls')
             eliminar_usuario()
             input("Presione Enter para continuar...")
         elif opcion == "3":
+            os.system('cls')
             print("Volviendo al menú principal...")
             break
         else:
@@ -455,7 +458,7 @@ def iniciar_sesión():
 def eliminar_usuario():
     titulo = "ELIMINAR USUARIO"
     print("\n" + "=" * 60)
-    print(f"             {titulo}")
+    print(f"                    {titulo}")
     print("=" * 60)
     cusuario = input("Ingrese el nombre de usuario a eliminar: ").upper()
     datos = cargar_usuarios()
