@@ -1,5 +1,24 @@
 {
-    "pendientes": [],
+    "pendientes": [
+        {
+            "usuario": "VOL.MARLI_BEBE",
+            "horas": 3.0,
+            "descripcion": "Clases impartidas",
+            "estado": "pendiente"
+        },
+        {
+            "usuario": "VOL.MARIA_MENDOZA",
+            "horas": 5.0,
+            "descripcion": "Clases impartidas",
+            "estado": "pendiente"
+        },
+        {
+            "usuario": "VOL.MARIA_MENDOZA",
+            "horas": 2.0,
+            "descripcion": "Visita al museo",
+            "estado": "pendiente"
+        }
+    ],
     "aprobadas": [
         {
             "usuario": "VOL.MARIA_MENDOZA",
@@ -11,6 +30,12 @@
             "usuario": "VOL.MARIA_MENDOZA",
             "horas": 20,
             "descripcion": "Clases impartidas",
+            "estado": "aprobada"
+        },
+        {
+            "usuario": "VOL.MARIA_MENDOZA",
+            "horas": 4.0,
+            "descripcion": "Caminata guiada",
             "estado": "aprobada"
         }
     ]
