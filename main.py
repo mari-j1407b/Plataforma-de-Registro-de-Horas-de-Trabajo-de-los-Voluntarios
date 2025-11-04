@@ -1,12 +1,12 @@
-import json
-import os 
+import json # <<< importa la libreria json
+import os # <<< 
 
 RUTA_DATA = "data"
-RUTA_USUARIOS = os.path.join(RUTA_DATA, "usuarios.json")
-RUTA_HORAS = os.path.join(RUTA_DATA, "horas.json")
+RUTA_USUARIOS = os.path.join(RUTA_DATA, "usuarios.json") # <<< importa usuarios.json de la carpeta data
+RUTA_HORAS = os.path.join(RUTA_DATA, "horas.json") # <<< importa horas.json de la carpeta data
 
-# Crear carpeta data si no existe
-if not os.path.exists(RUTA_DATA):
+
+if not os.path.exists(RUTA_DATA):  # <<< Crea carpeta data si no existe
     os.makedirs(RUTA_DATA)
 
 def crear_coordinador_por_defecto():
@@ -51,7 +51,8 @@ def crear_coordinador_por_defecto():
         print("Usuario: COORD.ADMIN")
         print("Contraseña: admin123")
         print("=" * 50)
-        print("Usa estas credenciales para acceder por primera vez")
+        print("Use este usuario y contraseña para acceder por primera vez y crear sus propios usuarios")
+        print("Si lo desea, puede descartar este usuario y contraseña después de crear uno propio.")
         input("Presione Enter para continuar...")
         os.system('cls')
 
@@ -63,10 +64,11 @@ class Miembro:
         self.nombre = nombre 
         
 def crear_usuario():
+    os.system('cls')
     while True:
         titulo = "CREAR USUARIO"
         print("\n" + "=" * 60)
-        print(f"             {titulo}")
+        print(f"                      {titulo}")
         print("=" * 60)
         print("Seleccione el tipo de usuario a crear:")
         print("1. Coordinador")
@@ -92,7 +94,7 @@ def crear_usuario():
     os.system('cls')
     titulo = f"CREAR {rol}"
     print("\n" + "=" * 60)
-    print(f"             {titulo}")
+    print(f"                    {titulo}")
     print("=" * 60)
     nombre_completo = input("Ingrese un nombre y un apellido: ").upper()
     
@@ -106,7 +108,7 @@ def crear_usuario():
     
     nuevo_miembro = Miembro(usuario_generado, contraseña, rol, nombre_completo)  
     print(f"\nUsuario {rol} creado correctamente. Su nombre de usuario es: {usuario_generado}")
-    return nuevo_miembro
+    
 
 
 def guardar_usuario(miembro):  
@@ -198,17 +200,19 @@ def guardar_horas(horas_data):
         json.dump(horas_data, archivo, indent=4, ensure_ascii=False)
 
 def ingresar_horas(usuario_actual):
-    titulo = "INGRESAR HORAS"
+    titulo = "INGRESAR HORAS DE VOLUNTARIADO"
     print("\n" + "=" * 60)
     print(f"             {titulo}")
     print("=" * 60)
     try:
-        horas = int(input("Ingrese la cantidad de horas: "))
+        
+        descripcion = input("Ingrese una breve descripción de la actividad realizada: ")
+        
+        horas = float(input("Ingrese la cantidad de horas: "))
         if horas <= 0:
             print("Las horas deben ser positivas")
             return
         
-        descripcion = input("Descripcion de la actividad: ")
         
         horas_data = cargar_horas()
         nuevo_registro = {
@@ -239,8 +243,8 @@ def ver_mis_horas_aprobadas(usuario_actual):
     print("=" * 60)
     total_horas = 0
     for i, registro in enumerate(mis_horas, 1):
-        print(f"{i}. Horas: {registro['horas']}")
         print(f"   Descripcion: {registro['descripcion']}")
+        print(f"{i}. Horas: {registro['horas']}")
         total_horas += registro['horas']
     
     print(f"Total de tus horas aprobadas: {total_horas}")
@@ -266,13 +270,13 @@ def mostrar_registros_completos():
         usuario = voluntario["usuario"]
         nombre = voluntario.get("nombre", "N/A")
         
-        # Calcular horas pendientes y aprobadas
+        # Calcula horas pendientes y aprobadas
         horas_pendientes = sum(reg["horas"] for reg in datos_horas["pendientes"] if reg["usuario"] == usuario)
         horas_aprobadas = sum(reg["horas"] for reg in datos_horas["aprobadas"] if reg["usuario"] == usuario)
         
-        print(f"\nRegistro {i}")
+        print(f"\nVoluntario {i}")
         print(f"Usuario: {usuario}")
-        print(f"Nombre completo: {nombre}")
+        print(f"Nombre: {nombre}")
         print(f"Horas pendientes por aprobar: {horas_pendientes}")
         print(f"Horas registradas/aprobadas: {horas_aprobadas}")
         print("-" * 40)
@@ -294,7 +298,7 @@ def revisar_y_aprobar_horas():
     print("=" * 60)
     
     for i, registro in enumerate(horas_data["pendientes"], 1):
-        print(f"\n--- Registro #{i} ---")
+        print(f"\nRegistro {i}")
         print(f"Usuario: {registro['usuario']}")
         print(f"Descripción: {registro['descripcion']}")
         print(f"Horas: {registro['horas']}")
@@ -302,7 +306,7 @@ def revisar_y_aprobar_horas():
         print("-" * 40)
     
     try:
-        seleccion = int(input("\nSeleccione el número de horas a aprobar (0 para cancelar): "))
+        seleccion = int(input("\nSeleccione el número del registro a aprobar (0 para cancelar): "))
         if seleccion == 0:
             return
         
@@ -313,9 +317,9 @@ def revisar_y_aprobar_horas():
             print(f"Horas: {registro['horas']}")
             print(f"Descripción: {registro['descripcion']}")
             
-            confirmar = input("¿Confirmar aprobación? (s/n): ").lower()
+            confirmar = input("¿Confirmar aprobación? \n 1. Aceptar \n 2. Cancelar \n\n Seleccione: ").lower()
             
-            if confirmar == 's':
+            if confirmar == '1':
                 
                 registro["estado"] = "aprobada"
                 horas_data["aprobadas"].append(registro)
@@ -360,7 +364,7 @@ def gestionar_horas():
             print("Opción no válida. Por favor, seleccione 1, 2 o 3.")
             input("Presione Enter para continuar...")
 
-
+# Menú de gestión de usuarios (exclusivo para coordinadores)
 
 def gestionar_usuarios():
     """Menú para gestión de usuarios"""
@@ -368,7 +372,7 @@ def gestionar_usuarios():
         os.system('cls')
         titulo = "GESTIÓN DE USUARIOS"
         print("\n" + "=" * 60)
-        print(f"             {titulo}")
+        print(f"                  {titulo}")
         print("=" * 60)
         print("1. Crear Usuario")
         print("2. Eliminar Usuario")
@@ -393,7 +397,7 @@ def gestionar_usuarios():
             input("Presione Enter para continuar...")
 
 
-
+# Menú de coordinadores
 def menu_de_coordinador(usuario_actual):
     while True:
         os.system('cls')
@@ -412,13 +416,13 @@ def menu_de_coordinador(usuario_actual):
         elif opc == "2":
             gestionar_usuarios()
         elif opc == "3":
-            print("Cerrando sesión...")
+            print("Cerrando sesión... \n(Presione Enter para continuar...)")
             break
         else:
             print("Opción no válida")
             input("Presione Enter para continuar...")
 
-
+# función iniciar sesión
 def iniciar_sesión():
     titulo = "INICIAR SESIÓN"
     print("\n" + "=" * 60)
@@ -447,6 +451,7 @@ def iniciar_sesión():
     input("Presione Enter para continuar...")
     return None
 
+#función eliminar usuario (exclusiva para coordinadores)
 def eliminar_usuario():
     titulo = "ELIMINAR USUARIO"
     print("\n" + "=" * 60)
@@ -473,6 +478,7 @@ def eliminar_usuario():
     
     print("Usuario no encontrado")
 
+# Menú de voluntarios
 def menu_de_voluntarios(usuario_actual):
     while True:
         os.system('cls')
@@ -494,13 +500,14 @@ def menu_de_voluntarios(usuario_actual):
             ver_mis_horas_aprobadas(usuario_actual)
         elif opc == "3":
             os.system('cls')
-            print("Cerrando sesión...")
+            print("Cerrando sesión...\n(Presione Enter para continuar...)")
             break
         else:
             print("Opción no válida")
         
         input("Presione Enter para continuar...")
         
+# Menú principal
 while True:
     os.system('cls')
     crear_coordinador_por_defecto() 
@@ -525,6 +532,6 @@ while True:
     
     else:
         os.system('cls')
-        print("Opción no válida. Por favor, elija una opción válida.")
+        print("Opción no válida. Por favor, elija una opción entre 1 y 2.")
         
     input()
