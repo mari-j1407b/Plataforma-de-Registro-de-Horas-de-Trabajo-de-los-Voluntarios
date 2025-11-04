@@ -382,14 +382,17 @@ def gestionar_usuarios():
         opcion = input("\nElija una opción: ")
         
         if opcion == "1":
+            os.system('cls')
             nuevo_miembro = crear_usuario()
             if nuevo_miembro:
                 guardar_usuario(nuevo_miembro)
                 input("Presione Enter para continuar...")
         elif opcion == "2":
+            os.system('cls')
             eliminar_usuario()
             input("Presione Enter para continuar...")
         elif opcion == "3":
+            os.system('cls')
             print("Volviendo al menú principal...")
             break
         else:
@@ -455,7 +458,7 @@ def iniciar_sesión():
 def eliminar_usuario():
     titulo = "ELIMINAR USUARIO"
     print("\n" + "=" * 60)
-    print(f"             {titulo}")
+    print(f"                    {titulo}")
     print("=" * 60)
     cusuario = input("Ingrese el nombre de usuario a eliminar: ").upper()
     datos = cargar_usuarios()
@@ -508,30 +511,34 @@ def menu_de_voluntarios(usuario_actual):
         input("Presione Enter para continuar...")
         
 # Menú principal
-while True:
-    os.system('cls')
-    crear_coordinador_por_defecto() 
-    titulo = "MENÚ PRINCIPAL"
-    print("\n" + "=" * 30)
-    print(f"        {titulo}")
-    print("=" * 30)
+def menu_principal():
+    while True:
+        os.system('cls')
+        crear_coordinador_por_defecto() 
+        titulo = "MENÚ PRINCIPAL"
+        print("\n" + "=" * 30)
+        print(f"        {titulo}")
+        print("=" * 30)
      
-    print("1. Iniciar Sesión")  
-    print("2. Salir")  
-    print("=" * 30)
-    opcion = input("\nElija una opción: ")
+        print("1. Iniciar Sesión")  
+        print("2. Salir")  
+        print("=" * 30)
+        opcion = input("\nElija una opción: ")
 
-    if opcion == "1": 
-        os.system('cls')
-        iniciar_sesión()
+        if opcion == "1": 
+            os.system('cls')
+            iniciar_sesión()
     
-    elif opcion == "2": 
-        os.system('cls')
-        print("¡Hasta pronto!")
-        break
+        elif opcion == "2": 
+            os.system('cls')
+            print("¡Hasta pronto!")
+            break
     
-    else:
-        os.system('cls')
-        print("Opción no válida. Por favor, elija una opción entre 1 y 2.")
+        else:
+            os.system('cls')
+            print("Opción no válida. Por favor, elija una opción entre 1 y 2.")
         
-    input()
+        input()
+        
+if __name__ == "__main__":
+    menu_principal()
