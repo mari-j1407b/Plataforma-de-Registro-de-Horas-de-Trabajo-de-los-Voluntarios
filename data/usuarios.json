@@ -16,6 +16,11 @@
             "usuario": "VOL.MARLI_BEBE",
             "contraseña": "9995",
             "nombre": "MARLI BEBE"
+        },
+        {
+            "usuario": "VOL.HATSUNE_MIKU",
+            "contraseña": "5",
+            "nombre": "HATSUNE MIKU"
         }
     ]
 }

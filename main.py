@@ -108,7 +108,7 @@ def crear_usuario():
     
     nuevo_miembro = Miembro(usuario_generado, contraseña, rol, nombre_completo)  
     print(f"\nUsuario {rol} creado correctamente. Su nombre de usuario es: {usuario_generado}")
-    
+    return nuevo_miembro
 
 
 def guardar_usuario(miembro):  
