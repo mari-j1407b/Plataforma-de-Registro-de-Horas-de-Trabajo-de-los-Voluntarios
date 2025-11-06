@@ -165,6 +165,27 @@ def mostrar_inicio_sesion():
     )
     entry_password.grid(row=1, column=1, padx=10, pady=10)
 
+    # Checkbox para mostrar contraseña
+    mostrar_pass_var = tk.BooleanVar()
+    checkbox_mostrar = tk.Checkbutton(
+        frame_formulario,
+        text="Mostrar contraseña",
+        variable=mostrar_pass_var,
+        command=lambda: toggle_password_visibility(entry_password, mostrar_pass_var),
+        font=("Arial", 10),
+        bg="#d6eaf8",
+        fg="#1a237e",
+        activebackground="#d6eaf8",
+        activeforeground="#1a237e"
+    )
+    checkbox_mostrar.grid(row=2, column=1, padx=10, pady=5, sticky="w")
+
+    def toggle_password_visibility(entry, var):
+        if var.get():
+            entry.config(show="")
+        else:
+            entry.config(show="*")
+
     def login():
         global usuario_actual, rol_actual
         usuario = entry_usuario.get().upper()
@@ -518,6 +539,27 @@ def mostrar_crear_usuario():
         show="*"
     )
     entry_password.grid(row=2, column=1, padx=10, pady=10)
+
+    # Checkbox para mostrar contraseña
+    mostrar_pass_var = tk.BooleanVar()
+    checkbox_mostrar = tk.Checkbutton(
+        frame_formulario,
+        text="Mostrar contraseña",
+        variable=mostrar_pass_var,
+        command=lambda: toggle_password_visibility(entry_password, mostrar_pass_var),
+        font=("Arial", 10),
+        bg="#d6eaf8",
+        fg="#1a237e",
+        activebackground="#d6eaf8",
+        activeforeground="#1a237e"
+    )
+    checkbox_mostrar.grid(row=3, column=1, padx=10, pady=5, sticky="w")
+
+    def toggle_password_visibility(entry, var):
+        if var.get():
+            entry.config(show="")
+        else:
+            entry.config(show="*")
 
     def crear_usuario_gui():
         nombre = entry_nombre.get().strip().upper()
