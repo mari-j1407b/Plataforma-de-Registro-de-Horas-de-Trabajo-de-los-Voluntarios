@@ -5,7 +5,7 @@ from main import iniciar_sesión, crear_usuario, guardar_usuario, Miembro, carga
 # VENTANA PRINCIPAL (login)
 ventana = tk.Tk()
 ventana.title("Registro de Horas - ☆*.Guatemalans Can Lead･ﾟ✧")
-ventana.geometry("800x600")
+ventana.geometry("800x500")
 ventana.config(bg="#d6eaf8")
 
 # Variables globales
