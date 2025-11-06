@@ -21,6 +21,11 @@
             "usuario": "VOL.HATSUNE_MIKU",
             "contraseña": "5",
             "nombre": "HATSUNE MIKU"
+        },
+        {
+            "usuario": "VOL.MARIO_MATHEU",
+            "contraseña": "12345",
+            "nombre": "MARIO MATHEU"
         }
     ]
 }

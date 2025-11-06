@@ -37,6 +37,12 @@
             "horas": 5.0,
             "descripcion": "Clases impartidas",
             "estado": "aprobada"
+        },
+        {
+            "usuario": "VOL.MARIO_MATHEU",
+            "horas": 3.0,
+            "descripcion": "Clases impartidas",
+            "estado": "aprobada"
         }
     ]
 }
