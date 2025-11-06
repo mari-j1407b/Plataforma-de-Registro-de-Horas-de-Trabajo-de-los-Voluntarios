@@ -47,7 +47,7 @@ class RoundedButton(tk.Canvas):
         self.create_rectangle(0, self.corner_radius, self.width, self.height-self.corner_radius, fill=color, outline=color)
         
         # Dibujar el texto 
-        self.create_text(self.width//2, self.height//2, text=self.text, font=("Arial", 12, "bold"), fill=self.text_color)
+        self.create_text(self.width//2, self.height//2, text=self.text, font=("Arial", 14, "bold"), fill=self.text_color)
     
     def on_click(self, event):
         self.command()
@@ -71,11 +71,11 @@ def mostrar_login():
     titulo = tk.Label(
         frame_principal,
         text="REGISTRO DE HORAS",
-        font=("Segoe UI", 28, "bold"),
+        font=("Segoe UI", 35, "bold"),
         bg="#d6eaf8",
         fg="#1a237e"
     )
-    titulo.pack(pady=30)
+    titulo.pack(pady=40)
 
     # Frame para los botones
     frame_botones = tk.Frame(frame_principal, bg="#d6eaf8")
@@ -86,28 +86,28 @@ def mostrar_login():
         frame_botones, 
         "Iniciar Sesión", 
         mostrar_inicio_sesion,
-        width=200,
-        height=45,
-        corner_radius=22,
+        width=220,
+        height=55,
+        corner_radius=27,
         bg_color="#0d1dd4",
         hover_color="#111eb2",
         text_color="#d6eaf8"
     )
-    boton_iniciar.pack(pady=12)
+    boton_iniciar.pack(pady=15)
 
     # Botón Salir
     boton_salir = RoundedButton(
         frame_botones, 
         "Salir", 
         salir,
-        width=200,
-        height=45,
-        corner_radius=22,
+        width=220,
+        height=55,
+        corner_radius=27,
         bg_color="#4fc3f7",
         hover_color="#29b6f6",
         text_color="#1a237e"
     )
-    boton_salir.pack(pady=12)
+    boton_salir.pack(pady=15)
 
 # Función para mostrar ventana de inicio de sesión
 def mostrar_inicio_sesion():
@@ -120,50 +120,71 @@ def mostrar_inicio_sesion():
     titulo = tk.Label(
         frame_principal,
         text="INICIAR SESIÓN",
-        font=("Segoe UI", 24, "bold"),
+        font=("Segoe UI", 30, "bold"),
         bg="#d6eaf8",
         fg="#1a237e"
     )
-    titulo.pack(pady=20)
+    titulo.pack(pady=30)
 
     # Frame para formulario
     frame_formulario = tk.Frame(frame_principal, bg="#d6eaf8")
-    frame_formulario.pack(pady=15)
+    frame_formulario.pack(pady=20)
 
     # Usuario
     lbl_usuario = tk.Label(
         frame_formulario,
         text="Usuario:",
-        font=("Arial", 11, "bold"),
+        font=("Arial", 12, "bold"),
         bg="#d6eaf8",
         fg="#1a237e"
     )
-    lbl_usuario.grid(row=0, column=0, padx=8, pady=8, sticky="w")
+    lbl_usuario.grid(row=0, column=0, padx=10, pady=10, sticky="w")
     
     entry_usuario = tk.Entry(
         frame_formulario,
-        font=("Arial", 11),
-        width=22
+        font=("Arial", 12),
+        width=25
     )
-    entry_usuario.grid(row=0, column=1, padx=8, pady=8)
+    entry_usuario.grid(row=0, column=1, padx=10, pady=10)
 
     # Contraseña
     lbl_password = tk.Label(
         frame_formulario,
         text="Contraseña:",
-        font=("Arial", 11, "bold"),
+        font=("Arial", 12, "bold"),
         bg="#d6eaf8",
         fg="#1a237e"
     )
-    lbl_password.grid(row=1, column=0, padx=8, pady=8, sticky="w")
+    lbl_password.grid(row=1, column=0, padx=10, pady=10, sticky="w")
     
     entry_password = tk.Entry(
         frame_formulario,
-        font=("Arial", 11),
-        width=22,
+        font=("Arial", 12),
+        width=25,
         show="*"
     )
-    entry_password.grid(row=1, column=1, padx=8, pady=8)
+    entry_password.grid(row=1, column=1, padx=10, pady=10)
+
+    # Checkbox para mostrar contraseña
+    mostrar_pass_var = tk.BooleanVar()
+    checkbox_mostrar = tk.Checkbutton(
+        frame_formulario,
+        text="Mostrar contraseña",
+        variable=mostrar_pass_var,
+        command=lambda: toggle_password_visibility(entry_password, mostrar_pass_var),
+        font=("Arial", 10),
+        bg="#d6eaf8",
+        fg="#1a237e",
+        activebackground="#d6eaf8",
+        activeforeground="#1a237e"
+    )
+    checkbox_mostrar.grid(row=2, column=1, padx=10, pady=5, sticky="w")
+
+    def toggle_password_visibility(entry, var):
+        if var.get():
+            entry.config(show="")
+        else:
+            entry.config(show="*")
 
     def login():
         global usuario_actual, rol_actual
@@ -204,35 +225,35 @@ def mostrar_inicio_sesion():
 
     # Frame para botones
     frame_botones = tk.Frame(frame_principal, bg="#d6eaf8")
-    frame_botones.pack(pady=15)
+    frame_botones.pack(pady=20)
 
     # Botón Iniciar Sesión
     boton_login = RoundedButton(
         frame_botones, 
         "Iniciar Sesión", 
         login,
-        width=180,
-        height=40,
-        corner_radius=20,
+        width=200,
+        height=50,
+        corner_radius=25,
         bg_color="#0d1dd4",
         hover_color="#111eb2",
         text_color="#d6eaf8"
     )
-    boton_login.pack(pady=8)
+    boton_login.pack(pady=10)
 
     # Botón Volver
     boton_volver = RoundedButton(
         frame_botones, 
         "Volver", 
         mostrar_login,
-        width=180,
-        height=40,
-        corner_radius=20,
+        width=200,
+        height=50,
+        corner_radius=25,
         bg_color="#4fc3f7",
         hover_color="#29b6f6",
         text_color="#1a237e"
     )
-    boton_volver.pack(pady=8)
+    boton_volver.pack(pady=10)
 
 # Función para mostrar menú de coordinador
 def mostrar_menu_coordinador():
@@ -245,15 +266,15 @@ def mostrar_menu_coordinador():
     titulo = tk.Label(
         frame_principal,
         text=f"COORDINADOR - {usuario_actual}",
-        font=("Segoe UI", 22, "bold"),
+        font=("Segoe UI", 25, "bold"),
         bg="#d6eaf8",
         fg="#1a237e"
     )
-    titulo.pack(pady=25)
+    titulo.pack(pady=30)
 
     # Frame para botones
     frame_botones = tk.Frame(frame_principal, bg="#d6eaf8")
-    frame_botones.pack(pady=15)
+    frame_botones.pack(pady=20)
 
     # Botones del menú coordinador
     botones_coordinador = [
@@ -267,14 +288,14 @@ def mostrar_menu_coordinador():
             frame_botones, 
             texto, 
             comando,
-            width=220,
-            height=45,
-            corner_radius=22,
+            width=250,
+            height=50,
+            corner_radius=25,
             bg_color="#0d1dd4",
             hover_color="#111eb2",
             text_color="#d6eaf8"
         )
-        boton.pack(pady=8)
+        boton.pack(pady=10)
 
 # Función para mostrar menú de voluntario
 def mostrar_menu_voluntario():
@@ -287,15 +308,15 @@ def mostrar_menu_voluntario():
     titulo = tk.Label(
         frame_principal,
         text=f"VOLUNTARIO - {usuario_actual}",
-        font=("Segoe UI", 22, "bold"),
+        font=("Segoe UI", 25, "bold"),
         bg="#d6eaf8",
         fg="#1a237e"
     )
-    titulo.pack(pady=25)
+    titulo.pack(pady=30)
 
     # Frame para botones
     frame_botones = tk.Frame(frame_principal, bg="#d6eaf8")
-    frame_botones.pack(pady=15)
+    frame_botones.pack(pady=20)
 
     # Botones del menú voluntario
     botones_voluntario = [
@@ -309,27 +330,27 @@ def mostrar_menu_voluntario():
             frame_botones, 
             texto, 
             comando,
-            width=220,
-            height=45,
-            corner_radius=22,
+            width=250,
+            height=50,
+            corner_radius=25,
             bg_color="#0d1dd4",
             hover_color="#111eb2",
             text_color="#d6eaf8"
         )
-        boton.pack(pady=8)
+        boton.pack(pady=10)
 
 # Función para mostrar gestión de horas (coordinador)
 def mostrar_gestion_horas():
     limpiar_ventana()
     
     frame_principal = tk.Frame(ventana, bg="#d6eaf8")
-    frame_principal.place(relx=0.5, rely=0.5, anchor="center")
+    frame_principal.pack(fill="both", expand=True, padx=20, pady=20)
 
     # título
     titulo = tk.Label(
         frame_principal,
         text="GESTIÓN DE HORAS",
-        font=("Segoe UI", 22, "bold"),
+        font=("Segoe UI", 25, "bold"),
         bg="#d6eaf8",
         fg="#1a237e"
     )
@@ -337,48 +358,48 @@ def mostrar_gestion_horas():
 
     # Frame para botones
     frame_botones = tk.Frame(frame_principal, bg="#d6eaf8")
-    frame_botones.pack(pady=15)
+    frame_botones.pack(pady=20)
 
     # Botones de gestión de horas
     boton_registros = RoundedButton(
         frame_botones, 
         "Ver Registros Completos", 
         mostrar_registros_completos_gui,
-        width=220,
-        height=45,
-        corner_radius=22,
+        width=250,
+        height=50,
+        corner_radius=25,
         bg_color="#0d1dd4",
         hover_color="#111eb2",
         text_color="#d6eaf8"
     )
-    boton_registros.pack(pady=8)
+    boton_registros.pack(pady=10)
 
     boton_aprobar = RoundedButton(
         frame_botones, 
         "Revisar y Aprobar Horas", 
         mostrar_aprobar_horas_gui,
-        width=220,
-        height=45,
-        corner_radius=22,
+        width=250,
+        height=50,
+        corner_radius=25,
         bg_color="#0d1dd4",
         hover_color="#111eb2",
         text_color="#d6eaf8"
     )
-    boton_aprobar.pack(pady=8)
+    boton_aprobar.pack(pady=10)
 
     # Botón Volver
     boton_volver = RoundedButton(
         frame_botones, 
         "Volver", 
         mostrar_menu_coordinador,
-        width=220,
-        height=45,
-        corner_radius=22,
+        width=250,
+        height=50,
+        corner_radius=25,
         bg_color="#4fc3f7",
         hover_color="#29b6f6",
         text_color="#1a237e"
     )
-    boton_volver.pack(pady=8)
+    boton_volver.pack(pady=10)
 
 # Función para mostrar gestión de usuarios (coordinador)
 def mostrar_gestion_usuarios():
@@ -391,56 +412,56 @@ def mostrar_gestion_usuarios():
     titulo = tk.Label(
         frame_principal,
         text="GESTIÓN DE USUARIOS",
-        font=("Segoe UI", 22, "bold"),
+        font=("Segoe UI", 25, "bold"),
         bg="#d6eaf8",
         fg="#1a237e"
     )
-    titulo.pack(pady=20)
+    titulo.pack(pady=30)
 
     # Frame para botones
     frame_botones = tk.Frame(frame_principal, bg="#d6eaf8")
-    frame_botones.pack(pady=15)
+    frame_botones.pack(pady=20)
 
     # Botones de gestión de usuarios
     boton_crear = RoundedButton(
         frame_botones, 
         "Crear Usuario", 
         mostrar_crear_usuario,
-        width=220,
-        height=45,
-        corner_radius=22,
+        width=250,
+        height=50,
+        corner_radius=25,
         bg_color="#0d1dd4",
         hover_color="#111eb2",
         text_color="#d6eaf8"
     )
-    boton_crear.pack(pady=8)
+    boton_crear.pack(pady=10)
 
     boton_eliminar = RoundedButton(
         frame_botones, 
         "Eliminar Usuario", 
         mostrar_eliminar_usuario,
-        width=220,
-        height=45,
-        corner_radius=22,
+        width=250,
+        height=50,
+        corner_radius=25,
         bg_color="#0d1dd4",
         hover_color="#111eb2",
         text_color="#d6eaf8"
     )
-    boton_eliminar.pack(pady=8)
+    boton_eliminar.pack(pady=10)
 
     # Botón Volver
     boton_volver = RoundedButton(
         frame_botones, 
         "Volver", 
         mostrar_menu_coordinador,
-        width=220,
-        height=45,
-        corner_radius=22,
+        width=250,
+        height=50,
+        corner_radius=25,
         bg_color="#4fc3f7",
         hover_color="#29b6f6",
         text_color="#1a237e"
     )
-    boton_volver.pack(pady=8)
+    boton_volver.pack(pady=10)
 
 # Función para mostrar crear usuario
 def mostrar_crear_usuario():
@@ -453,25 +474,25 @@ def mostrar_crear_usuario():
     titulo = tk.Label(
         frame_principal,
         text="CREAR USUARIO",
-        font=("Segoe UI", 22, "bold"),
+        font=("Segoe UI", 25, "bold"),
         bg="#d6eaf8",
         fg="#1a237e"
     )
-    titulo.pack(pady=15)
+    titulo.pack(pady=20)
 
     # Frame para formulario
     frame_formulario = tk.Frame(frame_principal, bg="#d6eaf8")
-    frame_formulario.pack(pady=15)
+    frame_formulario.pack(pady=20)
 
     # Tipo de usuario
     lbl_tipo = tk.Label(
         frame_formulario,
         text="Tipo de Usuario:",
-        font=("Arial", 11, "bold"),
+        font=("Arial", 12, "bold"),
         bg="#d6eaf8",
         fg="#1a237e"
     )
-    lbl_tipo.grid(row=0, column=0, padx=8, pady=8, sticky="w")
+    lbl_tipo.grid(row=0, column=0, padx=10, pady=10, sticky="w")
     
     tipo_var = tk.StringVar(value="Voluntario")
     combo_tipo = ttk.Combobox(
@@ -479,45 +500,66 @@ def mostrar_crear_usuario():
         textvariable=tipo_var,
         values=["Coordinador", "Voluntario"],
         state="readonly",
-        font=("Arial", 11),
-        width=18
+        font=("Arial", 12),
+        width=20
     )
-    combo_tipo.grid(row=0, column=1, padx=8, pady=8)
+    combo_tipo.grid(row=0, column=1, padx=10, pady=10)
 
     # Nombre completo
     lbl_nombre = tk.Label(
         frame_formulario,
         text="Nombre Completo:",
-        font=("Arial", 11, "bold"),
+        font=("Arial", 12, "bold"),
         bg="#d6eaf8",
         fg="#1a237e"
     )
-    lbl_nombre.grid(row=1, column=0, padx=8, pady=8, sticky="w")
+    lbl_nombre.grid(row=1, column=0, padx=10, pady=10, sticky="w")
     
     entry_nombre = tk.Entry(
         frame_formulario,
-        font=("Arial", 11),
-        width=20
+        font=("Arial", 12),
+        width=25
     )
-    entry_nombre.grid(row=1, column=1, padx=8, pady=8)
+    entry_nombre.grid(row=1, column=1, padx=10, pady=10)
 
     # Contraseña
     lbl_password = tk.Label(
         frame_formulario,
         text="Contraseña:",
-        font=("Arial", 11, "bold"),
+        font=("Arial", 12, "bold"),
         bg="#d6eaf8",
         fg="#1a237e"
     )
-    lbl_password.grid(row=2, column=0, padx=8, pady=8, sticky="w")
+    lbl_password.grid(row=2, column=0, padx=10, pady=10, sticky="w")
     
     entry_password = tk.Entry(
         frame_formulario,
-        font=("Arial", 11),
-        width=20,
+        font=("Arial", 12),
+        width=25,
         show="*"
     )
-    entry_password.grid(row=2, column=1, padx=8, pady=8)
+    entry_password.grid(row=2, column=1, padx=10, pady=10)
+
+    # Checkbox para mostrar contraseña
+    mostrar_pass_var = tk.BooleanVar()
+    checkbox_mostrar = tk.Checkbutton(
+        frame_formulario,
+        text="Mostrar contraseña",
+        variable=mostrar_pass_var,
+        command=lambda: toggle_password_visibility(entry_password, mostrar_pass_var),
+        font=("Arial", 10),
+        bg="#d6eaf8",
+        fg="#1a237e",
+        activebackground="#d6eaf8",
+        activeforeground="#1a237e"
+    )
+    checkbox_mostrar.grid(row=3, column=1, padx=10, pady=5, sticky="w")
+
+    def toggle_password_visibility(entry, var):
+        if var.get():
+            entry.config(show="")
+        else:
+            entry.config(show="*")
 
     def crear_usuario_gui():
         nombre = entry_nombre.get().strip().upper()
@@ -544,35 +586,35 @@ def mostrar_crear_usuario():
 
     # Frame para botones
     frame_botones = tk.Frame(frame_principal, bg="#d6eaf8")
-    frame_botones.pack(pady=15)
+    frame_botones.pack(pady=20)
 
     # Botón Crear
     boton_crear = RoundedButton(
         frame_botones, 
         "Crear Usuario", 
         crear_usuario_gui,
-        width=180,
-        height=40,
-        corner_radius=20,
+        width=200,
+        height=50,
+        corner_radius=25,
         bg_color="#0d1dd4",
         hover_color="#111eb2",
         text_color="#d6eaf8"
     )
-    boton_crear.pack(pady=8)
+    boton_crear.pack(pady=10)
 
     # Botón Volver
     boton_volver = RoundedButton(
         frame_botones, 
         "Volver", 
         mostrar_gestion_usuarios,
-        width=180,
-        height=40,
-        corner_radius=20,
+        width=200,
+        height=50,
+        corner_radius=25,
         bg_color="#4fc3f7",
         hover_color="#29b6f6",
         text_color="#1a237e"
     )
-    boton_volver.pack(pady=8)
+    boton_volver.pack(pady=10)
 
 # Función para mostrar eliminar usuario
 def mostrar_eliminar_usuario():
@@ -585,32 +627,32 @@ def mostrar_eliminar_usuario():
     titulo = tk.Label(
         frame_principal,
         text="ELIMINAR USUARIO",
-        font=("Segoe UI", 22, "bold"),
+        font=("Segoe UI", 25, "bold"),
         bg="#d6eaf8",
         fg="#1a237e"
     )
-    titulo.pack(pady=15)
+    titulo.pack(pady=20)
 
     # Frame para formulario
     frame_formulario = tk.Frame(frame_principal, bg="#d6eaf8")
-    frame_formulario.pack(pady=15)
+    frame_formulario.pack(pady=20)
 
     # Usuario a eliminar
     lbl_usuario = tk.Label(
         frame_formulario,
         text="Usuario a eliminar:",
-        font=("Arial", 11, "bold"),
+        font=("Arial", 12, "bold"),
         bg="#d6eaf8",
         fg="#1a237e"
     )
-    lbl_usuario.grid(row=0, column=0, padx=8, pady=8, sticky="w")
+    lbl_usuario.grid(row=0, column=0, padx=10, pady=10, sticky="w")
     
     entry_usuario = tk.Entry(
         frame_formulario,
-        font=("Arial", 11),
-        width=20
+        font=("Arial", 12),
+        width=25
     )
-    entry_usuario.grid(row=0, column=1, padx=8, pady=8)
+    entry_usuario.grid(row=0, column=1, padx=10, pady=10)
 
     def eliminar_usuario_gui():
         usuario = entry_usuario.get().strip().upper()
@@ -648,35 +690,35 @@ def mostrar_eliminar_usuario():
 
     # Frame para botones
     frame_botones = tk.Frame(frame_principal, bg="#d6eaf8")
-    frame_botones.pack(pady=15)
+    frame_botones.pack(pady=20)
 
     # Botón Eliminar
     boton_eliminar = RoundedButton(
         frame_botones, 
         "Eliminar Usuario", 
         eliminar_usuario_gui,
-        width=180,
-        height=40,
-        corner_radius=20,
+        width=200,
+        height=50,
+        corner_radius=25,
         bg_color="#d32f2f",
         hover_color="#b71c1c",
         text_color="#ffffff"
     )
-    boton_eliminar.pack(pady=8)
+    boton_eliminar.pack(pady=10)
 
     # Botón Volver
     boton_volver = RoundedButton(
         frame_botones, 
         "Volver", 
         mostrar_gestion_usuarios,
-        width=180,
-        height=40,
-        corner_radius=20,
+        width=200,
+        height=50,
+        corner_radius=25,
         bg_color="#4fc3f7",
         hover_color="#29b6f6",
         text_color="#1a237e"
     )
-    boton_volver.pack(pady=8)
+    boton_volver.pack(pady=10)
 
 # Función para mostrar ingresar horas (voluntario)
 def mostrar_ingresar_horas():
@@ -689,49 +731,49 @@ def mostrar_ingresar_horas():
     titulo = tk.Label(
         frame_principal,
         text="INGRESAR HORAS",
-        font=("Segoe UI", 22, "bold"),
+        font=("Segoe UI", 25, "bold"),
         bg="#d6eaf8",
         fg="#1a237e"
     )
-    titulo.pack(pady=15)
+    titulo.pack(pady=20)
 
     # Frame para formulario
     frame_formulario = tk.Frame(frame_principal, bg="#d6eaf8")
-    frame_formulario.pack(pady=15)
+    frame_formulario.pack(pady=20)
 
     # Descripción
     lbl_descripcion = tk.Label(
         frame_formulario,
         text="Descripción:",
-        font=("Arial", 11, "bold"),
+        font=("Arial", 12, "bold"),
         bg="#d6eaf8",
         fg="#1a237e"
     )
-    lbl_descripcion.grid(row=0, column=0, padx=8, pady=8, sticky="w")
+    lbl_descripcion.grid(row=0, column=0, padx=10, pady=10, sticky="w")
     
     entry_descripcion = tk.Entry(
         frame_formulario,
-        font=("Arial", 11),
-        width=20
+        font=("Arial", 12),
+        width=25
     )
-    entry_descripcion.grid(row=0, column=1, padx=8, pady=8)
+    entry_descripcion.grid(row=0, column=1, padx=10, pady=10)
 
     # Horas
     lbl_horas = tk.Label(
         frame_formulario,
         text="Horas:",
-        font=("Arial", 11, "bold"),
+        font=("Arial", 12, "bold"),
         bg="#d6eaf8",
         fg="#1a237e"
     )
-    lbl_horas.grid(row=1, column=0, padx=8, pady=8, sticky="w")
+    lbl_horas.grid(row=1, column=0, padx=10, pady=10, sticky="w")
     
     entry_horas = tk.Entry(
         frame_formulario,
-        font=("Arial", 11),
-        width=20
+        font=("Arial", 12),
+        width=25
     )
-    entry_horas.grid(row=1, column=1, padx=8, pady=8)
+    entry_horas.grid(row=1, column=1, padx=10, pady=10)
 
     def ingresar_horas_gui():
         descripcion = entry_descripcion.get().strip()
@@ -767,35 +809,35 @@ def mostrar_ingresar_horas():
 
     # Frame para botones
     frame_botones = tk.Frame(frame_principal, bg="#d6eaf8")
-    frame_botones.pack(pady=15)
+    frame_botones.pack(pady=20)
 
     # Botón Ingresar
     boton_ingresar = RoundedButton(
         frame_botones, 
         "Ingresar Horas", 
         ingresar_horas_gui,
-        width=180,
-        height=40,
-        corner_radius=20,
+        width=200,
+        height=50,
+        corner_radius=25,
         bg_color="#0d1dd4",
         hover_color="#111eb2",
         text_color="#d6eaf8"
     )
-    boton_ingresar.pack(pady=8)
+    boton_ingresar.pack(pady=10)
 
     # Botón Volver
     boton_volver = RoundedButton(
         frame_botones, 
         "Volver", 
         mostrar_menu_voluntario,
-        width=180,
-        height=40,
-        corner_radius=20,
+        width=200,
+        height=50,
+        corner_radius=25,
         bg_color="#4fc3f7",
         hover_color="#29b6f6",
         text_color="#1a237e"
     )
-    boton_volver.pack(pady=8)
+    boton_volver.pack(pady=10)
 
 # Función para mostrar horas aprobadas (voluntario)
 def mostrar_mis_horas_aprobadas():
@@ -808,11 +850,11 @@ def mostrar_mis_horas_aprobadas():
     titulo = tk.Label(
         frame_principal,
         text=f"MIS HORAS APROBADAS - {usuario_actual}",
-        font=("Segoe UI", 18, "bold"),
+        font=("Segoe UI", 20, "bold"),
         bg="#d6eaf8",
         fg="#1a237e"
     )
-    titulo.pack(pady=15)
+    titulo.pack(pady=20)
 
     # Frame para lista
     frame_lista = tk.Frame(frame_principal, bg="#d6eaf8")
@@ -829,11 +871,10 @@ def mostrar_mis_horas_aprobadas():
         text_frame,
         wrap="word",
         yscrollcommand=scrollbar.set,
-        font=("Arial", 10),
+        font=("Arial", 11),
         bg="white",
         padx=10,
-        pady=10,
-        height=15
+        pady=10
     )
     text_widget.pack(side="left", fill="both", expand=True)
     scrollbar.config(command=text_widget.yview)
@@ -850,7 +891,7 @@ def mostrar_mis_horas_aprobadas():
             text_widget.insert("end", f"Registro {i}\n")
             text_widget.insert("end", f"   Descripción: {registro['descripcion']}\n")
             text_widget.insert("end", f"   Horas: {registro['horas']}\n")
-            text_widget.insert("end", "-" * 35 + "\n\n")
+            text_widget.insert("end", "-" * 40 + "\n\n")
             total_horas += registro['horas']
         
         text_widget.insert("end", f"\nTOTAL DE HORAS APROBADAS: {total_horas}\n")
@@ -859,21 +900,21 @@ def mostrar_mis_horas_aprobadas():
 
     # Frame para botones
     frame_botones = tk.Frame(frame_principal, bg="#d6eaf8")
-    frame_botones.pack(pady=15)
+    frame_botones.pack(pady=20)
 
     # Botón Volver
     boton_volver = RoundedButton(
         frame_botones, 
         "Volver", 
         mostrar_menu_voluntario,
-        width=180,
-        height=40,
-        corner_radius=20,
+        width=200,
+        height=50,
+        corner_radius=25,
         bg_color="#4fc3f7",
         hover_color="#29b6f6",
         text_color="#1a237e"
     )
-    boton_volver.pack(pady=8)
+    boton_volver.pack(pady=10)
 
 # Función para mostrar registros completos (coordinador)
 def mostrar_registros_completos_gui():
@@ -886,11 +927,11 @@ def mostrar_registros_completos_gui():
     titulo = tk.Label(
         frame_principal,
         text="REGISTROS COMPLETOS DE VOLUNTARIOS",
-        font=("Segoe UI", 18, "bold"),
+        font=("Segoe UI", 20, "bold"),
         bg="#d6eaf8",
         fg="#1a237e"
     )
-    titulo.pack(pady=15)
+    titulo.pack(pady=20)
 
     # Frame para lista
     frame_lista = tk.Frame(frame_principal, bg="#d6eaf8")
@@ -907,11 +948,10 @@ def mostrar_registros_completos_gui():
         text_frame,
         wrap="word",
         yscrollcommand=scrollbar.set,
-        font=("Arial", 10),
+        font=("Arial", 11),
         bg="white",
         padx=10,
-        pady=10,
-        height=15
+        pady=10
     )
     text_widget.pack(side="left", fill="both", expand=True)
     scrollbar.config(command=text_widget.yview)
@@ -937,7 +977,7 @@ def mostrar_registros_completos_gui():
             text_widget.insert("end", f"Nombre: {nombre}\n")
             text_widget.insert("end", f"Horas pendientes por aprobar: {horas_pendientes}\n")
             text_widget.insert("end", f"Horas registradas/aprobadas: {horas_aprobadas}\n")
-            text_widget.insert("end", "-" * 45 + "\n\n")
+            text_widget.insert("end", "-" * 50 + "\n\n")
         
         text_widget.insert("end", f"\nTotal de voluntarios: {len(voluntarios)}")
     
@@ -945,21 +985,21 @@ def mostrar_registros_completos_gui():
 
     # Frame para botones
     frame_botones = tk.Frame(frame_principal, bg="#d6eaf8")
-    frame_botones.pack(pady=15)
+    frame_botones.pack(pady=20)
 
     # Botón Volver
     boton_volver = RoundedButton(
         frame_botones, 
         "Volver", 
         mostrar_gestion_horas,
-        width=180,
-        height=40,
-        corner_radius=20,
+        width=200,
+        height=50,
+        corner_radius=25,
         bg_color="#4fc3f7",
         hover_color="#29b6f6",
         text_color="#1a237e"
     )
-    boton_volver.pack(pady=8)
+    boton_volver.pack(pady=10)
 
 # Función para mostrar aprobar horas (coordinador)
 def mostrar_aprobar_horas_gui():
@@ -972,11 +1012,11 @@ def mostrar_aprobar_horas_gui():
     titulo = tk.Label(
         frame_principal,
         text="APROBAR HORAS PENDIENTES",
-        font=("Segoe UI", 18, "bold"),
+        font=("Segoe UI", 20, "bold"),
         bg="#d6eaf8",
         fg="#1a237e"
     )
-    titulo.pack(pady=15)
+    titulo.pack(pady=20)
 
     # Frame para lista
     frame_lista = tk.Frame(frame_principal, bg="#d6eaf8")
@@ -993,11 +1033,10 @@ def mostrar_aprobar_horas_gui():
         text_frame,
         wrap="word",
         yscrollcommand=scrollbar.set,
-        font=("Arial", 10),
+        font=("Arial", 11),
         bg="white",
         padx=10,
-        pady=10,
-        height=12
+        pady=10
     )
     text_widget.pack(side="left", fill="both", expand=True)
     scrollbar.config(command=text_widget.yview)
@@ -1015,30 +1054,30 @@ def mostrar_aprobar_horas_gui():
             text_widget.insert("end", f"Descripción: {registro['descripcion']}\n")
             text_widget.insert("end", f"Horas: {registro['horas']}\n")
             text_widget.insert("end", f"Estado: {registro['estado']}\n")
-            text_widget.insert("end", "-" * 45 + "\n\n")
+            text_widget.insert("end", "-" * 50 + "\n\n")
     
     text_widget.config(state="disabled")
 
     # Frame para formulario de aprobación
     if pendientes:
         frame_aprobacion = tk.Frame(frame_principal, bg="#d6eaf8")
-        frame_aprobacion.pack(pady=15)
+        frame_aprobacion.pack(pady=20)
 
         lbl_seleccion = tk.Label(
             frame_aprobacion,
             text="Número del registro a aprobar:",
-            font=("Arial", 11, "bold"),
+            font=("Arial", 12, "bold"),
             bg="#d6eaf8",
             fg="#1a237e"
         )
-        lbl_seleccion.grid(row=0, column=0, padx=8, pady=8)
+        lbl_seleccion.grid(row=0, column=0, padx=10, pady=10)
 
         entry_seleccion = tk.Entry(
             frame_aprobacion,
-            font=("Arial", 11),
-            width=8
+            font=("Arial", 12),
+            width=10
         )
-        entry_seleccion.grid(row=0, column=1, padx=8, pady=8)
+        entry_seleccion.grid(row=0, column=1, padx=10, pady=10)
 
         def aprobar_horas_gui():
             try:
@@ -1069,32 +1108,32 @@ def mostrar_aprobar_horas_gui():
             frame_aprobacion, 
             "Aprobar Horas", 
             aprobar_horas_gui,
-            width=140,
-            height=35,
-            corner_radius=18,
+            width=150,
+            height=40,
+            corner_radius=20,
             bg_color="#388e3c",
             hover_color="#2e7d32",
             text_color="#ffffff"
         )
-        boton_aprobar.grid(row=0, column=2, padx=8, pady=8)
+        boton_aprobar.grid(row=0, column=2, padx=10, pady=10)
 
     # Frame para botones
     frame_botones = tk.Frame(frame_principal, bg="#d6eaf8")
-    frame_botones.pack(pady=15)
+    frame_botones.pack(pady=20)
 
     # Botón Volver
     boton_volver = RoundedButton(
         frame_botones, 
         "Volver", 
         mostrar_gestion_horas,
-        width=180,
-        height=40,
-        corner_radius=20,
+        width=200,
+        height=50,
+        corner_radius=25,
         bg_color="#4fc3f7",
         hover_color="#29b6f6",
         text_color="#1a237e"
     )
-    boton_volver.pack(pady=8)
+    boton_volver.pack(pady=10)
 
 # Función para cerrar sesión
 def cerrar_sesion():
