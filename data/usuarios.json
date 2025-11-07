@@ -18,9 +18,19 @@
             "nombre": "MARIA MENDOZA"
         },
         {
-            "usuario": "VOL.MARÍA_LÓPEZ",
-            "contraseña": "#Abc123",
-            "nombre": "MARÍA LÓPEZ"
+            "usuario": "VOL.MARLI_BEBE",
+            "contraseña": "9995",
+            "nombre": "MARLI BEBE"
+        },
+        {
+            "usuario": "VOL.HATSUNE_MIKU",
+            "contraseña": "5",
+            "nombre": "HATSUNE MIKU"
+        },
+        {
+            "usuario": "VOL.MARIO_MATHEU",
+            "contraseña": "12345",
+            "nombre": "MARIO MATHEU"
         }
     ]
 }
