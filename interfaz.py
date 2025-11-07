@@ -7,6 +7,7 @@ ventana = tk.Tk()
 ventana.title("Registro de Horas - ☆*.Guatemalans Can Lead･ﾟ✧")
 ventana.geometry("800x500")
 ventana.config(bg="#d6eaf8")
+ventana.iconbitmap("Proyecto Registro de horas.ico")
 
 # Variables globales
 usuario_actual = None
