@@ -4,6 +4,11 @@
             "usuario": "COORD.ADMIN",
             "contraseña": "admin123",
             "nombre": "ADMINISTRADOR"
+        },
+        {
+            "usuario": "COORD.JUAN_PEREZ",
+            "contraseña": "12345",
+            "nombre": "JUAN PEREZ"
         }
     ],
     "Voluntarios": [

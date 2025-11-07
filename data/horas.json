@@ -5,6 +5,12 @@
             "horas": 2.0,
             "descripcion": "Visita al museo",
             "estado": "pendiente"
+        },
+        {
+            "usuario": "VOL.MARÍA_LÓPEZ",
+            "horas": 4.0,
+            "descripcion": "Atender Inscripciones 2026",
+            "estado": "pendiente"
         }
     ],
     "aprobadas": [
@@ -24,12 +30,6 @@
             "usuario": "VOL.MARIA_MENDOZA",
             "horas": 4.0,
             "descripcion": "Caminata guiada",
-            "estado": "aprobada"
-        },
-        {
-            "usuario": "VOL.MARLI_BEBE",
-            "horas": 3.0,
-            "descripcion": "Clases impartidas",
             "estado": "aprobada"
         },
         {
