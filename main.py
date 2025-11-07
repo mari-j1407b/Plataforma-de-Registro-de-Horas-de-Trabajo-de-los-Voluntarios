@@ -12,34 +12,32 @@ if not os.path.exists(RUTA_DATA):
 # Estructuras de datos
 
 class Miembro:
-    """Estructura de datos para representar un miembro del sistema"""
     def __init__(self, usuario: str, contraseña: str, rol: str, nombre: str):
         self.usuario = usuario
         self.contraseña = contraseña
         self.rol = rol
         self.nombre = nombre
 
-class Pila:
-    """Implementación de una estructura de datos Pila (Stack)"""
+class Pila: 
     def __init__(self):
         self._elementos: List[Any] = []
     
     def apilar(self, elemento: Any) -> None:
-        """Agrega un elemento a la pila"""
+        
         self._elementos.append(elemento)
     
-    def desapilar(self) -> Any:
-        """Remueve y retorna el último elemento de la pila"""
+    def desapilar(self) -> Any: 
+        
         if self.esta_vacia():
-            raise IndexError("La pila está vacía")
+            raise IndexError("La pila está vacía") 
         return self._elementos.pop()
     
-    def esta_vacia(self) -> bool:
-        """Verifica si la pila está vacía"""
-        return len(self._elementos) == 0
+    def esta_vacia(self) -> bool: 
+        
+        return len(self._elementos) == 0 
     
     def ver_tope(self) -> Any:
-        """Retorna el último elemento sin removerlo"""
+        
         if self.esta_vacia():
             return None
         return self._elementos[-1]
@@ -48,26 +46,26 @@ class Pila:
         return len(self._elementos)
 
 class Cola:
-    """Implementación de una estructura de datos Cola (Queue)"""
+    
     def __init__(self):
         self._elementos: List[Any] = []
     
     def encolar(self, elemento: Any) -> None:
-        """Agrega un elemento a la cola"""
+        
         self._elementos.append(elemento)
     
     def desencolar(self) -> Any:
-        """Remueve y retorna el primer elemento de la cola"""
+        
         if self.esta_vacia():
             raise IndexError("La cola está vacía")
         return self._elementos.pop(0)
     
     def esta_vacia(self) -> bool:
-        """Verifica si la cola está vacía"""
+        
         return len(self._elementos) == 0
     
     def ver_frente(self) -> Any:
-        """Retorna el primer elemento sin removerlo"""
+        
         if self.esta_vacia():
             return None
         return self._elementos[0]
@@ -78,7 +76,7 @@ class Cola:
 # Métodos de ordenamiento
 
 def bubble_sort_usuarios(usuarios: List[Dict], clave: str = "usuario") -> List[Dict]:
-    """Ordenamiento Bubble Sort para listas de usuarios"""
+    
     n = len(usuarios)
     for i in range(n):
         for j in range(0, n - i - 1):
@@ -87,7 +85,7 @@ def bubble_sort_usuarios(usuarios: List[Dict], clave: str = "usuario") -> List[D
     return usuarios
 
 def quick_sort_usuarios(usuarios: List[Dict], clave: str = "usuario") -> List[Dict]:
-    """Ordenamiento Quick Sort recursivo para listas de usuarios"""
+    
     if len(usuarios) <= 1:
         return usuarios
     
@@ -99,7 +97,7 @@ def quick_sort_usuarios(usuarios: List[Dict], clave: str = "usuario") -> List[Di
     return quick_sort_usuarios(left, clave) + middle + quick_sort_usuarios(right, clave)
 
 def insertion_sort_horas(registros: List[Dict], clave: str = "horas") -> List[Dict]:
-    """Ordenamiento Insertion Sort para registros de horas"""
+    
     for i in range(1, len(registros)):
         key = registros[i]
         j = i - 1
@@ -112,10 +110,6 @@ def insertion_sort_horas(registros: List[Dict], clave: str = "horas") -> List[Di
 # Métodos de búsqueda
 
 def busqueda_lineal_usuarios(usuarios: List[Dict], usuario_buscar: str) -> Optional[Dict]:
-    """
-    Búsqueda lineal/secuencial en lista de usuarios
-    Similar al ejemplo de búsqueda de productos
-    """
     usuario_buscar = usuario_buscar.lower()
     for usuario in usuarios:
         if usuario["usuario"].lower() == usuario_buscar:
@@ -123,10 +117,6 @@ def busqueda_lineal_usuarios(usuarios: List[Dict], usuario_buscar: str) -> Optio
     return None
 
 def busqueda_binaria_usuarios(usuarios: List[Dict], usuario_buscar: str) -> Optional[Dict]:
-    """
-    Búsqueda binaria en lista ordenada de usuarios
-    Similar al ejemplo de búsqueda de clientes
-    """
     # Primero ordenamos la lista alfabéticamente por usuario
     usuarios_ordenados = sorted(usuarios, key=lambda x: x["usuario"])
     
@@ -148,22 +138,21 @@ def busqueda_binaria_usuarios(usuarios: List[Dict], usuario_buscar: str) -> Opti
     return None
 
 class TablaHashUsuarios:
-    """Implementación de tabla hash para búsqueda eficiente de usuarios"""
     def __init__(self, tamaño: int = 100):
         self.tamaño = tamaño
         self.tabla: List[List[Dict]] = [[] for _ in range(tamaño)]
     
     def _funcion_hash(self, clave: str) -> int:
-        """Función hash para convertir usuario a índice"""
+
         return sum(ord(c) for c in clave) % self.tamaño
     
     def insertar(self, usuario: Dict) -> None:
-        """Inserta un usuario en la tabla hash"""
+
         indice = self._funcion_hash(usuario["usuario"])
         self.tabla[indice].append(usuario)
     
     def buscar(self, usuario: str) -> Optional[Dict]:
-        """Busca un usuario en la tabla hash usando búsqueda lineal dentro del bucket"""
+
         indice = self._funcion_hash(usuario)
         usuario = usuario.lower()
         
@@ -173,20 +162,20 @@ class TablaHashUsuarios:
         return None
     
     def cargar_desde_lista(self, usuarios: List[Dict]) -> None:
-        """Carga una lista de usuarios en la tabla hash"""
+
         for usuario in usuarios:
             self.insertar(usuario)
 
 # Uso de otros métodos 
 
 def calcular_total_horas_recursivo(registros: List[Dict], index: int = 0) -> float:
-    """Función recursiva para calcular total de horas"""
+
     if index >= len(registros):
         return 0
     return registros[index]["horas"] + calcular_total_horas_recursivo(registros, index + 1)
 
 def buscar_usuario_recursivo(usuarios: List[Dict], usuario_buscar: str, index: int = 0) -> Optional[Dict]:
-    """Búsqueda recursiva de usuario similar a búsqueda lineal"""
+
     if index >= len(usuarios):
         return None
     
@@ -197,7 +186,7 @@ def buscar_usuario_recursivo(usuarios: List[Dict], usuario_buscar: str, index: i
     return buscar_usuario_recursivo(usuarios, usuario_buscar, index + 1)
 
 def procesar_registros_con_pila(registros: List[Dict]) -> List[Dict]:
-    """Procesa registros usando estructura Pila"""
+
     pila = Pila()
     
     # Apilar todos los registros
@@ -213,7 +202,7 @@ def procesar_registros_con_pila(registros: List[Dict]) -> List[Dict]:
     return resultados
 
 def procesar_solicitudes_con_cola(solicitudes: List[Dict]) -> List[Dict]:
-    """Procesa solicitudes usando estructura Cola"""
+
     cola = Cola()
     
     # Encolar todas las solicitudes
@@ -231,7 +220,7 @@ def procesar_solicitudes_con_cola(solicitudes: List[Dict]) -> List[Dict]:
 #  Funciones
 
 def crear_coordinador_por_defecto():
-    """Crea un coordinador por defecto si no existe ninguno"""
+
     if not os.path.exists(RUTA_USUARIOS):
         datos = {
             "Coordinadores": [],
