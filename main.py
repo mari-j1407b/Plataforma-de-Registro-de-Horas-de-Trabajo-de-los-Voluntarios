@@ -1,18 +1,238 @@
-import json # <<< importa la libreria json
-import os # <<< 
+import json
+import os
+from typing import List, Dict, Any, Optional
 
 RUTA_DATA = "data"
-RUTA_USUARIOS = os.path.join(RUTA_DATA, "usuarios.json") # <<< importa usuarios.json de la carpeta data
-RUTA_HORAS = os.path.join(RUTA_DATA, "horas.json") # <<< importa horas.json de la carpeta data
+RUTA_USUARIOS = os.path.join(RUTA_DATA, "usuarios.json")
+RUTA_HORAS = os.path.join(RUTA_DATA, "horas.json")
 
-
-if not os.path.exists(RUTA_DATA):  # <<< Crea carpeta data si no existe
+if not os.path.exists(RUTA_DATA):
     os.makedirs(RUTA_DATA)
+
+# Estructuras de datos
+
+class Miembro:
+    """Estructura de datos para representar un miembro del sistema"""
+    def __init__(self, usuario: str, contraseña: str, rol: str, nombre: str):
+        self.usuario = usuario
+        self.contraseña = contraseña
+        self.rol = rol
+        self.nombre = nombre
+
+class Pila:
+    """Implementación de una estructura de datos Pila (Stack)"""
+    def __init__(self):
+        self._elementos: List[Any] = []
+    
+    def apilar(self, elemento: Any) -> None:
+        """Agrega un elemento a la pila"""
+        self._elementos.append(elemento)
+    
+    def desapilar(self) -> Any:
+        """Remueve y retorna el último elemento de la pila"""
+        if self.esta_vacia():
+            raise IndexError("La pila está vacía")
+        return self._elementos.pop()
+    
+    def esta_vacia(self) -> bool:
+        """Verifica si la pila está vacía"""
+        return len(self._elementos) == 0
+    
+    def ver_tope(self) -> Any:
+        """Retorna el último elemento sin removerlo"""
+        if self.esta_vacia():
+            return None
+        return self._elementos[-1]
+    
+    def __len__(self) -> int:
+        return len(self._elementos)
+
+class Cola:
+    """Implementación de una estructura de datos Cola (Queue)"""
+    def __init__(self):
+        self._elementos: List[Any] = []
+    
+    def encolar(self, elemento: Any) -> None:
+        """Agrega un elemento a la cola"""
+        self._elementos.append(elemento)
+    
+    def desencolar(self) -> Any:
+        """Remueve y retorna el primer elemento de la cola"""
+        if self.esta_vacia():
+            raise IndexError("La cola está vacía")
+        return self._elementos.pop(0)
+    
+    def esta_vacia(self) -> bool:
+        """Verifica si la cola está vacía"""
+        return len(self._elementos) == 0
+    
+    def ver_frente(self) -> Any:
+        """Retorna el primer elemento sin removerlo"""
+        if self.esta_vacia():
+            return None
+        return self._elementos[0]
+    
+    def __len__(self) -> int:
+        return len(self._elementos)
+
+# Métodos de ordenamiento
+
+def bubble_sort_usuarios(usuarios: List[Dict], clave: str = "usuario") -> List[Dict]:
+    """Ordenamiento Bubble Sort para listas de usuarios"""
+    n = len(usuarios)
+    for i in range(n):
+        for j in range(0, n - i - 1):
+            if usuarios[j][clave] > usuarios[j + 1][clave]:
+                usuarios[j], usuarios[j + 1] = usuarios[j + 1], usuarios[j]
+    return usuarios
+
+def quick_sort_usuarios(usuarios: List[Dict], clave: str = "usuario") -> List[Dict]:
+    """Ordenamiento Quick Sort recursivo para listas de usuarios"""
+    if len(usuarios) <= 1:
+        return usuarios
+    
+    pivot = usuarios[len(usuarios) // 2]
+    left = [x for x in usuarios if x[clave] < pivot[clave]]
+    middle = [x for x in usuarios if x[clave] == pivot[clave]]
+    right = [x for x in usuarios if x[clave] > pivot[clave]]
+    
+    return quick_sort_usuarios(left, clave) + middle + quick_sort_usuarios(right, clave)
+
+def insertion_sort_horas(registros: List[Dict], clave: str = "horas") -> List[Dict]:
+    """Ordenamiento Insertion Sort para registros de horas"""
+    for i in range(1, len(registros)):
+        key = registros[i]
+        j = i - 1
+        while j >= 0 and registros[j][clave] < key[clave]:  # Orden descendente
+            registros[j + 1] = registros[j]
+            j -= 1
+        registros[j + 1] = key
+    return registros
+
+# Métodos de búsqueda
+
+def busqueda_lineal_usuarios(usuarios: List[Dict], usuario_buscar: str) -> Optional[Dict]:
+    """
+    Búsqueda lineal/secuencial en lista de usuarios
+    Similar al ejemplo de búsqueda de productos
+    """
+    usuario_buscar = usuario_buscar.lower()
+    for usuario in usuarios:
+        if usuario["usuario"].lower() == usuario_buscar:
+            return usuario
+    return None
+
+def busqueda_binaria_usuarios(usuarios: List[Dict], usuario_buscar: str) -> Optional[Dict]:
+    """
+    Búsqueda binaria en lista ordenada de usuarios
+    Similar al ejemplo de búsqueda de clientes
+    """
+    # Primero ordenamos la lista alfabéticamente por usuario
+    usuarios_ordenados = sorted(usuarios, key=lambda x: x["usuario"])
+    
+    inicio = 0
+    fin = len(usuarios_ordenados) - 1
+    usuario_buscar = usuario_buscar.lower()
+    
+    while inicio <= fin:
+        medio = (inicio + fin) // 2
+        usuario_medio = usuarios_ordenados[medio]["usuario"].lower()
+        
+        if usuario_medio == usuario_buscar:
+            return usuarios_ordenados[medio]
+        elif usuario_medio < usuario_buscar:
+            inicio = medio + 1
+        else:
+            fin = medio - 1
+    
+    return None
+
+class TablaHashUsuarios:
+    """Implementación de tabla hash para búsqueda eficiente de usuarios"""
+    def __init__(self, tamaño: int = 100):
+        self.tamaño = tamaño
+        self.tabla: List[List[Dict]] = [[] for _ in range(tamaño)]
+    
+    def _funcion_hash(self, clave: str) -> int:
+        """Función hash para convertir usuario a índice"""
+        return sum(ord(c) for c in clave) % self.tamaño
+    
+    def insertar(self, usuario: Dict) -> None:
+        """Inserta un usuario en la tabla hash"""
+        indice = self._funcion_hash(usuario["usuario"])
+        self.tabla[indice].append(usuario)
+    
+    def buscar(self, usuario: str) -> Optional[Dict]:
+        """Busca un usuario en la tabla hash usando búsqueda lineal dentro del bucket"""
+        indice = self._funcion_hash(usuario)
+        usuario = usuario.lower()
+        
+        for user in self.tabla[indice]:
+            if user["usuario"].lower() == usuario:
+                return user
+        return None
+    
+    def cargar_desde_lista(self, usuarios: List[Dict]) -> None:
+        """Carga una lista de usuarios en la tabla hash"""
+        for usuario in usuarios:
+            self.insertar(usuario)
+
+# Uso de otros métodos 
+
+def calcular_total_horas_recursivo(registros: List[Dict], index: int = 0) -> float:
+    """Función recursiva para calcular total de horas"""
+    if index >= len(registros):
+        return 0
+    return registros[index]["horas"] + calcular_total_horas_recursivo(registros, index + 1)
+
+def buscar_usuario_recursivo(usuarios: List[Dict], usuario_buscar: str, index: int = 0) -> Optional[Dict]:
+    """Búsqueda recursiva de usuario similar a búsqueda lineal"""
+    if index >= len(usuarios):
+        return None
+    
+    usuario_buscar = usuario_buscar.lower()
+    if usuarios[index]["usuario"].lower() == usuario_buscar:
+        return usuarios[index]
+    
+    return buscar_usuario_recursivo(usuarios, usuario_buscar, index + 1)
+
+def procesar_registros_con_pila(registros: List[Dict]) -> List[Dict]:
+    """Procesa registros usando estructura Pila"""
+    pila = Pila()
+    
+    # Apilar todos los registros
+    for registro in registros:
+        pila.apilar(registro)
+    
+    # Procesar en orden LIFO (Last In First Out)
+    resultados = []
+    while not pila.esta_vacia():
+        registro = pila.desapilar()
+        resultados.append(registro)
+    
+    return resultados
+
+def procesar_solicitudes_con_cola(solicitudes: List[Dict]) -> List[Dict]:
+    """Procesa solicitudes usando estructura Cola"""
+    cola = Cola()
+    
+    # Encolar todas las solicitudes
+    for solicitud in solicitudes:
+        cola.encolar(solicitud)
+    
+    # Procesar en orden FIFO (First In First Out)
+    resultados = []
+    while not cola.esta_vacia():
+        solicitud = cola.desencolar()
+        resultados.append(solicitud)
+    
+    return resultados
+
+#  Funciones
 
 def crear_coordinador_por_defecto():
     """Crea un coordinador por defecto si no existe ninguno"""
     if not os.path.exists(RUTA_USUARIOS):
-        
         datos = {
             "Coordinadores": [],
             "Voluntarios": []
@@ -20,16 +240,13 @@ def crear_coordinador_por_defecto():
         with open(RUTA_USUARIOS, "w", encoding='utf-8') as archivo:
             json.dump(datos, archivo, indent=4, ensure_ascii=False)
     
-    
     with open(RUTA_USUARIOS, "r", encoding='utf-8') as archivo:
         try:
             datos = json.load(archivo)
         except json.JSONDecodeError:
             datos = {"Coordinadores": [], "Voluntarios": []}
     
-    
     if not datos.get("Coordinadores", []):
-        
         usuario_default = "COORD.ADMIN"
         contraseña_default = "admin123"
         
@@ -56,13 +273,6 @@ def crear_coordinador_por_defecto():
         input("Presione Enter para continuar...")
         os.system('cls')
 
-class Miembro:
-    def __init__(self, usuario, contraseña, rol, nombre):  
-        self.usuario = usuario
-        self.contraseña = contraseña
-        self.rol = rol
-        self.nombre = nombre 
-        
 def crear_usuario():
     os.system('cls')
     while True:
@@ -94,11 +304,10 @@ def crear_usuario():
     os.system('cls')
     titulo = f"CREAR {rol}"
     print("\n" + "=" * 60)
-    print(f"                    {titulo}")
+    print(f"                   {titulo}")
     print("=" * 60)
     nombre_completo = input("Ingrese un nombre y un apellido: ").upper()
     
-
     if rol == "Coordinador":
         usuario_generado = "COORD." + nombre_completo.replace(" ", "_")
     else:
@@ -106,12 +315,11 @@ def crear_usuario():
     
     contraseña = input("Cree una contraseña: ")
     
-    nuevo_miembro = Miembro(usuario_generado, contraseña, rol, nombre_completo)  
+    nuevo_miembro = Miembro(usuario_generado, contraseña, rol, nombre_completo)
     print(f"\nUsuario {rol} creado correctamente. Su nombre de usuario es: {usuario_generado}")
     return nuevo_miembro
 
-
-def guardar_usuario(miembro):  
+def guardar_usuario(miembro):
     if miembro is None:
         return False
         
@@ -121,35 +329,27 @@ def guardar_usuario(miembro):
                 datos = json.load(archivo)
             except json.JSONDecodeError:
                 datos = {
-                    "Coordinadores": [],  
+                    "Coordinadores": [],
                     "Voluntarios": []
                 }
     else:
         datos = {
-            "Coordinadores": [],  
+            "Coordinadores": [],
             "Voluntarios": []
         }
     
-    usuario_existe = False
-    for coord in datos.get("Coordinadores", []):  
-        if coord["usuario"] == miembro.usuario:
-            usuario_existe = True
-            break
+    # Usar búsqueda lineal mejorada para verificar existencia
+    todos_usuarios = datos.get("Coordinadores", []) + datos.get("Voluntarios", [])
+    usuario_existente = busqueda_lineal_usuarios(todos_usuarios, miembro.usuario)
     
-    if not usuario_existe:
-        for vol in datos.get("Voluntarios", []):
-            if vol["usuario"] == miembro.usuario:
-                usuario_existe = True
-                break
-        
-    if usuario_existe:
+    if usuario_existente:
         print("Este usuario ya existe")
         return False
      
     nuevo_usuario = {
         "usuario": miembro.usuario,
         "contraseña": miembro.contraseña,
-        "nombre": miembro.nombre  
+        "nombre": miembro.nombre
     }
     
     if miembro.rol == "Coordinador":
@@ -205,14 +405,12 @@ def ingresar_horas(usuario_actual):
     print(f"             {titulo}")
     print("=" * 60)
     try:
-        
         descripcion = input("Ingrese una breve descripción de la actividad realizada: ")
         
         horas = float(input("Ingrese la cantidad de horas: "))
         if horas <= 0:
             print("Las horas deben ser positivas")
             return
-        
         
         horas_data = cargar_horas()
         nuevo_registro = {
@@ -241,15 +439,16 @@ def ver_mis_horas_aprobadas(usuario_actual):
     print("\n" + "=" * 60)
     print(f"             {titulo}")
     print("=" * 60)
-    total_horas = 0
-    for i, registro in enumerate(mis_horas, 1):
+    
+    # Usar ordenamiento para mostrar las horas
+    mis_horas_ordenadas = insertion_sort_horas(mis_horas.copy())
+    
+    total_horas = calcular_total_horas_recursivo(mis_horas_ordenadas)
+    for i, registro in enumerate(mis_horas_ordenadas, 1):
         print(f"   Descripcion: {registro['descripcion']}")
         print(f"{i}. Horas: {registro['horas']}")
-        total_horas += registro['horas']
     
     print(f"Total de tus horas aprobadas: {total_horas}")
-
-
 
 def mostrar_registros_completos():
     """Muestra todos los voluntarios con sus horas pendientes y aprobadas"""
@@ -266,7 +465,10 @@ def mostrar_registros_completos():
     print("           REGISTROS COMPLETOS DE VOLUNTARIOS")
     print("=" * 60)
     
-    for i, voluntario in enumerate(voluntarios, 1):
+    # Usar ordenamiento para mostrar voluntarios alfabéticamente
+    voluntarios_ordenados = bubble_sort_usuarios(voluntarios.copy())
+    
+    for i, voluntario in enumerate(voluntarios_ordenados, 1):
         usuario = voluntario["usuario"]
         nombre = voluntario.get("nombre", "N/A")
         
@@ -297,7 +499,10 @@ def revisar_y_aprobar_horas():
     print("           HORAS PENDIENTES DE APROBACIÓN")
     print("=" * 60)
     
-    for i, registro in enumerate(horas_data["pendientes"], 1):
+    # Uso de la  estructura de pila para procesar solicitudes
+    solicitudes_pendientes = procesar_registros_con_pila(horas_data["pendientes"].copy())
+    
+    for i, registro in enumerate(solicitudes_pendientes, 1):
         print(f"\nRegistro {i}")
         print(f"Usuario: {registro['usuario']}")
         print(f"Descripción: {registro['descripcion']}")
@@ -320,7 +525,6 @@ def revisar_y_aprobar_horas():
             confirmar = input("¿Confirmar aprobación? \n 1. Aceptar \n 2. Cancelar \n\n Seleccione: ").lower()
             
             if confirmar == '1':
-                
                 registro["estado"] = "aprobada"
                 horas_data["aprobadas"].append(registro)
                 horas_data["pendientes"].pop(seleccion - 1)
@@ -364,8 +568,6 @@ def gestionar_horas():
             print("Opción no válida. Por favor, seleccione 1, 2 o 3.")
             input("Presione Enter para continuar...")
 
-# Menú de gestión de usuarios (exclusivo para coordinadores)
-
 def gestionar_usuarios():
     """Menú para gestión de usuarios"""
     while True:
@@ -399,8 +601,6 @@ def gestionar_usuarios():
             print("Opción no válida. Por favor, seleccione 1, 2 o 3.")
             input("Presione Enter para continuar...")
 
-
-# Menú de coordinadores
 def menu_de_coordinador(usuario_actual):
     while True:
         os.system('cls')
@@ -425,7 +625,6 @@ def menu_de_coordinador(usuario_actual):
             print("Opción no válida")
             input("Presione Enter para continuar...")
 
-# función iniciar sesión
 def iniciar_sesión():
     titulo = "INICIAR SESIÓN"
     print("\n" + "=" * 60)
@@ -436,52 +635,51 @@ def iniciar_sesión():
     ccontraseña = input("Ingrese su Contraseña: ")
     datos = cargar_usuarios()
     
-    for coordinador in datos["Coordinadores"]:
-        if coordinador["usuario"] == cusuario and coordinador["contraseña"] == ccontraseña:
-            print(f"Iniciaste sesion como coordinador {cusuario}")
-            input("Presione Enter para continuar...")
-            menu_de_coordinador(cusuario)
-            return {"usuario": cusuario, "rol": "coordinador"}
+    # Usar tabla hash para búsqueda más eficiente
+    tabla_hash = TablaHashUsuarios()
+    tabla_hash.cargar_desde_lista(datos["Coordinadores"] + datos["Voluntarios"])
+    
+    usuario_encontrado = tabla_hash.buscar(cusuario)
+    
+    if usuario_encontrado and usuario_encontrado["contraseña"] == ccontraseña:
+        rol = "coordinador" if cusuario.startswith("COORD.") else "voluntario"
+        print(f"Iniciaste sesion como {rol} {cusuario}")
+        input("Presione Enter para continuar...")
         
-    for voluntario in datos["Voluntarios"]:
-        if voluntario["usuario"] == cusuario and voluntario["contraseña"] == ccontraseña:
-            print(f"Iniciaste sesion como voluntario {cusuario}")
-            input("Presione Enter para continuar...")
+        if rol == "coordinador":
+            menu_de_coordinador(cusuario)
+        else:
             menu_de_voluntarios(cusuario)
-            return {"usuario": cusuario, "rol": "voluntario"}
+        return {"usuario": cusuario, "rol": rol}
         
     print("Usuario o contraseña incorrectos")
     input("Presione Enter para continuar...")
     return None
 
-#función eliminar usuario (exclusiva para coordinadores)
 def eliminar_usuario():
     titulo = "ELIMINAR USUARIO"
     print("\n" + "=" * 60)
-    print(f"                    {titulo}")
+    print(f"                   {titulo}")
     print("=" * 60)
     cusuario = input("Ingrese el nombre de usuario a eliminar: ").upper()
     datos = cargar_usuarios()
     
-    for coord in datos["Coordinadores"]:
-        if coord["usuario"] == cusuario:
-            datos["Coordinadores"].remove(coord)
-            
-            guardar_usuario(Miembro(cusuario, "", "Coordinador", ""))
-            print(f"Usuario {cusuario} eliminado correctamente")
-            return
+    # Usao de búsqueda lineal para encontrar usuario (Voluntarios o Coordinadores)
+    todos_usuarios = datos.get("Coordinadores", []) + datos.get("Voluntarios", [])
+    usuario_encontrado = busqueda_lineal_usuarios(todos_usuarios, cusuario)
     
-    for vol in datos["Voluntarios"]:
-        if vol["usuario"] == cusuario:
-            datos["Voluntarios"].remove(vol)
-            
-            guardar_usuario(Miembro(cusuario, "", "Voluntario", ""))
-            print(f"Usuario {cusuario} eliminado correctamente")
-            return
-    
-    print("Usuario no encontrado")
+    if usuario_encontrado:
+        if usuario_encontrado in datos["Coordinadores"]:
+            datos["Coordinadores"].remove(usuario_encontrado)
+        else:
+            datos["Voluntarios"].remove(usuario_encontrado)
+        
+        with open(RUTA_USUARIOS, "w", encoding='utf-8') as archivo:
+            json.dump(datos, archivo, indent=4, ensure_ascii=False)
+        print(f"Usuario {cusuario} eliminado correctamente")
+    else:
+        print("Usuario no encontrado")
 
-# Menú de voluntarios
 def menu_de_voluntarios(usuario_actual):
     while True:
         os.system('cls')
@@ -509,8 +707,8 @@ def menu_de_voluntarios(usuario_actual):
             print("Opción no válida")
         
         input("Presione Enter para continuar...")
-        
-# Menú principal
+     
+ # MENU PRINCIPALL       
 def menu_principal():
     while True:
         os.system('cls')
@@ -519,7 +717,7 @@ def menu_principal():
         print("\n" + "=" * 30)
         print(f"        {titulo}")
         print("=" * 30)
-     
+    
         print("1. Iniciar Sesión")  
         print("2. Salir")  
         print("=" * 30)
