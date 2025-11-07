@@ -4,6 +4,11 @@
             "usuario": "COORD.ADMIN",
             "contraseña": "admin123",
             "nombre": "ADMINISTRADOR"
+        },
+        {
+            "usuario": "COORD.JUAN_PEREZ",
+            "contraseña": "12345",
+            "nombre": "JUAN PEREZ"
         }
     ],
     "Voluntarios": [
@@ -13,14 +18,9 @@
             "nombre": "MARIA MENDOZA"
         },
         {
-            "usuario": "VOL.MARLI_BEBE",
-            "contraseña": "9995",
-            "nombre": "MARLI BEBE"
-        },
-        {
-            "usuario": "VOL.HATSUNE_MIKU",
-            "contraseña": "5",
-            "nombre": "HATSUNE MIKU"
+            "usuario": "VOL.MARÍA_LÓPEZ",
+            "contraseña": "#Abc123",
+            "nombre": "MARÍA LÓPEZ"
         }
     ]
 }

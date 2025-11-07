@@ -5,6 +5,12 @@
             "horas": 2.0,
             "descripcion": "Visita al museo",
             "estado": "pendiente"
+        },
+        {
+            "usuario": "VOL.MARÍA_LÓPEZ",
+            "horas": 4.0,
+            "descripcion": "Atender Inscripciones 2026",
+            "estado": "pendiente"
         }
     ],
     "aprobadas": [
@@ -36,6 +42,12 @@
             "usuario": "VOL.MARIA_MENDOZA",
             "horas": 5.0,
             "descripcion": "Clases impartidas",
+            "estado": "aprobada"
+        },
+        {
+            "usuario": "VOL.MARÍA_LÓPEZ",
+            "horas": 2.5,
+            "descripcion": "Mercadito para recaudación de fondos",
             "estado": "aprobada"
         }
     ]
