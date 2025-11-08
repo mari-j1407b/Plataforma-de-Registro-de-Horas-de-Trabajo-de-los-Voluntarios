@@ -72,7 +72,7 @@ def mostrar_login():
     titulo = tk.Label(
         frame_principal,
         text="REGISTRO DE HORAS",
-        font=("Segoe UI", 35, "bold"),
+        font=("segoe ui", 35, "bold"),
         bg="#d6eaf8",
         fg="#1a237e"
     )
@@ -345,7 +345,7 @@ def mostrar_gestion_horas():
     limpiar_ventana()
     
     frame_principal = tk.Frame(ventana, bg="#d6eaf8")
-    frame_principal.pack(fill="both", expand=True, padx=20, pady=20)
+    frame_principal.place(relx=0.5, rely=0.5, anchor="center")
 
     # título
     titulo = tk.Label(
@@ -355,7 +355,7 @@ def mostrar_gestion_horas():
         bg="#d6eaf8",
         fg="#1a237e"
     )
-    titulo.pack(pady=20)
+    titulo.pack(pady=20) 
 
     # Frame para botones
     frame_botones = tk.Frame(frame_principal, bg="#d6eaf8")
